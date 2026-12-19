@@ -740,11 +740,22 @@ input, select {
     margin: var(--alto-cabecera) 0 0;
   }
 
+  .ficha-muestra {
+    padding: 12px 16px 0;
+  }
+
   .ficha-muestra img {
-    width: auto;
+    width: 100%;
     max-width: 100%;
-    max-height: 210px;
-    margin-inline: auto;
+    height: auto;
+    max-height: none;
+    margin-inline: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .ficha-muestra figcaption {
+    padding-inline: 0;
   }
 
   .ficha-datos { grid-template-columns: 1fr; }
