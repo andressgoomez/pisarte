@@ -265,6 +265,7 @@ function armarFicha() {
     if (typeof dialogo.showModal === "function") dialogo.showModal();
     else dialogo.setAttribute("open", "");
     document.body.classList.add("ficha-abierta");
+    dialogo.scrollTop = 0;
     dialogo.querySelector(".ficha-cerrar").focus();
   }
 

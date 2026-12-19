@@ -621,7 +621,7 @@ input, select {
 .pie-marca img { height: 80px; width: auto; }
 
 .ficha {
-  width: min(980px, calc(100% - 20px));
+  width: min(760px, calc(100% - 20px));
   max-height: calc(100vh - 16px);
   padding: 0;
   border: 0;
@@ -638,43 +638,47 @@ input, select {
   z-index: 2;
   display: flex;
   justify-content: flex-end;
-  padding: 10px 10px 0;
-  background: linear-gradient(var(--crema), rgba(246, 234, 212, 0));
+  padding: 10px 12px;
+  background: var(--verde);
 }
 
 .ficha-cerrar {
   min-height: 42px;
   padding: 0 14px;
-  border: 1px solid var(--borde);
+  border: 1px solid rgba(246, 234, 212, 0.45);
   border-radius: 999px;
-  background: var(--crema-2);
-  color: var(--verde);
+  background: transparent;
+  color: var(--crema);
   font-weight: 700;
   cursor: pointer;
 }
 
-.ficha-cuerpo { padding: 0 16px 22px; }
-
-.ficha-muestra { margin: 0 0 16px; }
+.ficha-muestra { margin: 0; }
 
 .ficha-muestra img {
   width: 100%;
-  height: 168px;
+  height: 220px;
   object-fit: cover;
   background: #ead7b4;
 }
 
 .ficha-muestra figcaption {
-  margin-top: 8px;
+  margin: 0;
+  padding: 8px 16px 0;
   color: var(--suave);
   font-size: 0.82rem;
 }
 
+.ficha-cuerpo { padding: 8px 16px 28px; }
+
+.ficha h2 { margin-bottom: 10px; }
+
 .ficha-datos {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 8px 0 12px;
-  padding: 14px 0;
+  margin: 0 0 12px;
+  padding: 12px 0;
   border-top: 1px solid var(--linea-clara);
   border-bottom: 1px solid var(--linea-clara);
 }
@@ -691,7 +695,10 @@ input, select {
   text-transform: uppercase;
 }
 
-.ficha-nota { color: var(--suave); }
+.ficha-nota,
+.ficha-maximo { color: var(--suave); }
+
+.ficha-maximo { margin-bottom: 14px; }
 
 .plazo {
   margin: 0;
@@ -702,6 +709,22 @@ input, select {
 }
 
 .ficha .formulario { max-width: none; }
+
+.ficha .btn-principal { width: 100%; }
+
+@media (max-width: 759px) {
+  .ficha {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+  }
+
+  .ficha-muestra img { height: 200px; }
+
+  .ficha-datos { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 759px) {
   .carrusel-controles .nota { display: none; }
@@ -791,23 +814,23 @@ input, select {
 
   .pasos { padding-right: 180px; }
 
+  .ficha-muestra img { height: 200px; }
+
+  .ficha-muestra figcaption { padding-inline: 24px; }
+
   .ficha-cuerpo {
     display: grid;
-    grid-template-columns: 0.86fr 1.14fr;
+    grid-template-columns: 0.9fr 1.1fr;
     gap: 24px;
     align-items: start;
-    padding: 0 24px 22px;
+    padding: 8px 24px 28px;
   }
 
-  .ficha-muestra { margin: 4px 0 0; }
+  .ficha h2 { font-size: 2.35rem; }
 
-  .ficha-muestra img { height: 280px; }
+  .ficha-datos { grid-template-columns: 1fr; }
 
-  .ficha h2 { font-size: 2.4rem; margin-bottom: 8px; }
-
-  .ficha-datos { margin: 4px 0 8px; padding: 10px 0; gap: 8px; }
-
-  .ficha .formulario { gap: 8px; }
+  .ficha .formulario { gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
