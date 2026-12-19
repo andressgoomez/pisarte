@@ -793,6 +793,12 @@ input, select {
 
 .ficha-maximo { margin-bottom: 14px; }
 
+.envio {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+
 .plazo,
 .precio-estimativo {
   margin: 0;

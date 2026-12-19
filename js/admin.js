@@ -56,16 +56,32 @@ function pintarFotos() {
   });
 }
 
-function filaMedida(medida = { etiqueta: "", precio: "" }) {
+function filaMedida(medida = {}) {
   const fila = document.createElement("div");
   fila.className = "admin-medida";
   fila.innerHTML = `
     <input type="text" data-etiqueta placeholder="Ej: 120 × 100 cm" />
     <input type="number" data-precio min="1" step="1" placeholder="Precio de venta, si ya está" />
+    <select data-plazo>
+      <option value="">Plazo, si ya está</option>
+      <option value="10">10 días</option>
+      <option value="15">15 días</option>
+      <option value="20">20 días</option>
+      <option value="25">25 días</option>
+    </select>
+    <input type="number" data-peso min="0.1" step="0.1" placeholder="Peso del bulto, kg" />
+    <input type="number" data-largo min="1" step="0.1" placeholder="Largo, cm" />
+    <input type="number" data-ancho min="1" step="0.1" placeholder="Ancho, cm" />
+    <input type="number" data-alto min="1" step="0.1" placeholder="Alto, cm" />
     <button class="btn btn-secundario" type="button">Quitar</button>
   `;
   fila.querySelector("[data-etiqueta]").value = medida.etiqueta || "";
   fila.querySelector("[data-precio]").value = medida.precio || "";
+  fila.querySelector("[data-plazo]").value = medida.plazoDias || "";
+  fila.querySelector("[data-peso]").value = medida.pesoKg || "";
+  fila.querySelector("[data-largo]").value = medida.largoCm || "";
+  fila.querySelector("[data-ancho]").value = medida.anchoCm || "";
+  fila.querySelector("[data-alto]").value = medida.altoCm || "";
   fila.querySelector("button").addEventListener("click", () => fila.remove());
   cajaMedidas.appendChild(fila);
 }
@@ -81,7 +97,7 @@ function abrirFormulario(alfombra) {
   fotos = [...(alfombra?.fotos || [])];
   pintarFotos();
   cajaMedidas.innerHTML = "";
-  (alfombra?.medidas?.length ? alfombra.medidas : [{ etiqueta: "", precio: "" }]).forEach(filaMedida);
+  (alfombra?.medidas?.length ? alfombra.medidas : [{}]).forEach(filaMedida);
   aviso(formAlfombra.querySelector("[data-aviso-form]"), "");
   formAlfombra.querySelector("[data-ok]").hidden = true;
   formAlfombra.scrollIntoView({ block: "start" });
@@ -145,6 +161,11 @@ formAlfombra.addEventListener("submit", async (evento) => {
   const medidas = [...cajaMedidas.querySelectorAll(".admin-medida")].map((fila) => ({
     etiqueta: fila.querySelector("[data-etiqueta]").value.trim(),
     precio: fila.querySelector("[data-precio]").value.trim(),
+    plazoDias: fila.querySelector("[data-plazo]").value.trim(),
+    pesoKg: fila.querySelector("[data-peso]").value.trim(),
+    largoCm: fila.querySelector("[data-largo]").value.trim(),
+    anchoCm: fila.querySelector("[data-ancho]").value.trim(),
+    altoCm: fila.querySelector("[data-alto]").value.trim(),
   })).filter((medida) => medida.etiqueta);
   const id = formAlfombra.id.value || formAlfombra.nombre.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const alfombra = {

@@ -27,18 +27,20 @@ function prefiereMenosMovimiento() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function areaM2(ancho, alto) {
-  return (ancho * alto) / 10000;
+function medidaCargada(modelo, etiqueta) {
+  return (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta) || null;
 }
 
-function plazoDeMedida(etiqueta) {
-  const medida = MEDIDAS.find((item) => item.etiqueta === etiqueta);
-  if (!medida) {
-    return "El plazo se confirma según la medida: unos 10 a 15 días hasta 1,5 m² y unos 15 a 20 días si es más grande, desde el inicio de elaboración.";
-  }
-  const grande = areaM2(medida.ancho, medida.alto) > 1.5;
-  const rango = grande ? "15 a 20 días" : "10 a 15 días";
-  return `Tiempo aproximado: ${rango}, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
+function plazoDeMedida(modelo, etiqueta) {
+  if (!etiqueta) return "Elegí una medida para ver el plazo de producción.";
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias;
+  if (!plazo) return "El plazo de esta medida se confirma por WhatsApp.";
+  return `Tiempo de producción: ${plazo} días, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
+}
+
+function textoPlazoWhatsApp(modelo, etiqueta) {
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias;
+  return plazo ? `${plazo} días` : "se confirma por WhatsApp";
 }
 
 function codigoPostalValido(valor) {
@@ -76,14 +78,16 @@ function textoPrecio(modelo, etiqueta) {
   return `Precio estimativo: ${formatearPrecio(precio)}. Puede actualizarse; lo confirmamos por WhatsApp.`;
 }
 
-function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "", precio = "" } = {}) {
+function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "", precio = "", plazo = "" } = {}) {
   const lineas = [
     "Hola, quiero reservar por WhatsApp.",
     `Modelo: ${modelo || "(a definir)"}`,
     `Tamaño: ${medida || ""}`,
     `Precio estimativo: ${precio || "a consulta"}`,
   ];
+  if (plazo) lineas.push(`Plazo: ${plazo}`);
   if (codigoPostal) lineas.push(`Código postal: ${codigoPostal}`);
+  lineas.push("Envío: se confirma por WhatsApp");
   if (destino) lineas.push(`Para: ${destino}`);
   if (destino === "regalo" && fecha) lineas.push(`La necesito antes del: ${fechaArgentina(fecha)}`);
   return lineas.join("\n");
@@ -151,6 +155,7 @@ function datosDeFormulario(form) {
     destino: String(datos.get("destino") || "").trim(),
     fecha: String(datos.get("fecha") || "").trim(),
     precio: String(datos.get("precio") || "").trim(),
+    plazo: String(datos.get("plazo") || "").trim(),
   };
 }
 
@@ -280,13 +285,12 @@ function armarFicha() {
   const precio = dialogo.querySelector("[data-ficha-precio]");
   const precioPie = dialogo.querySelector("[data-ficha-precio-pie]");
   const precioCampo = dialogo.querySelector("[data-ficha-precio-valor]");
+  const plazoCampo = dialogo.querySelector("[data-ficha-plazo-valor]");
   let abridor = null;
   let modeloAbierto = null;
 
   function actualizarPlazo() {
-    plazo.textContent = select.value
-      ? plazoDeMedida(select.value)
-      : "Elegí una medida para ver el tiempo aproximado de producción.";
+    plazo.textContent = plazoDeMedida(modeloAbierto, select.value);
     const texto = textoPrecio(modeloAbierto, select.value);
     if (precio) precio.textContent = texto;
     if (precioPie) precioPie.textContent = texto;
@@ -294,6 +298,7 @@ function armarFicha() {
       const valor = precioDeMedida(modeloAbierto, select.value);
       precioCampo.value = valor ? formatearPrecio(valor) : "a consulta";
     }
+    if (plazoCampo) plazoCampo.value = select.value ? textoPlazoWhatsApp(modeloAbierto, select.value) : "";
   }
 
   function abrir(id, origen) {

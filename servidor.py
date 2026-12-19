@@ -23,6 +23,7 @@ SESIONES = {}
 INTENTOS = {}
 
 MEDIDA_RE = re.compile(r"^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*cm$", re.I)
+PLAZOS = {10, 15, 20, 25}
 
 
 def leer_json(ruta, defecto):
@@ -60,6 +61,18 @@ def clave_correcta(clave):
         return False
     sal = bytes.fromhex(datos["sal"])
     return hmac.compare_digest(hash_clave(clave, sal), datos["hash"])
+
+
+def numero_opcional(valor, nombre, minimo, maximo, entero=False):
+    if valor in ("", None):
+        return None
+    try:
+        numero = int(valor) if entero else float(str(valor).replace(",", "."))
+    except (TypeError, ValueError):
+        raise ValueError(f"{nombre} tiene que ser un número.")
+    if numero < minimo or numero > maximo:
+        raise ValueError(f"{nombre} tiene que estar entre {minimo} y {maximo}.")
+    return numero
 
 
 def medida_valida(etiqueta):
@@ -103,7 +116,29 @@ def limpiar_catalogo(datos):
                 precio = int(precio)
                 if precio <= 0:
                     raise ValueError(f"El precio de {nombre} tiene que ser un número mayor a cero.")
-            medidas.append({"etiqueta": etiqueta, "precio": precio})
+            plazo = medida.get("plazoDias")
+            if plazo in ("", None):
+                plazo = None
+            else:
+                plazo = int(plazo)
+                if plazo not in PLAZOS:
+                    raise ValueError(f"El plazo de {nombre} tiene que ser 10, 15, 20 o 25 días.")
+            peso = numero_opcional(medida.get("pesoKg"), f"El peso de {nombre}", 0.1, 50)
+            largo = numero_opcional(medida.get("largoCm"), f"El largo del bulto de {nombre}", 1, 200)
+            ancho = numero_opcional(medida.get("anchoCm"), f"El ancho del bulto de {nombre}", 1, 200)
+            alto = numero_opcional(medida.get("altoCm"), f"El alto del bulto de {nombre}", 1, 200)
+            lados = [lado for lado in (largo, ancho, alto) if lado is not None]
+            if len(lados) == 3 and sum(lados) > 300:
+                raise ValueError(f"El bulto de {nombre} no puede sumar más de 300 cm.")
+            medidas.append({
+                "etiqueta": etiqueta,
+                "precio": precio,
+                "plazoDias": plazo,
+                "pesoKg": peso,
+                "largoCm": largo,
+                "anchoCm": ancho,
+                "altoCm": alto,
+            })
         alfombras.append({
             "id": ident,
             "nombre": nombre,

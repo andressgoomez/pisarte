@@ -89,10 +89,15 @@
 
 .admin-medida {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--linea-clara);
 }
+
+.admin-medida [data-etiqueta],
+.admin-medida [data-precio] { grid-column: span 2; }
 
 .admin-acciones {
   display: flex;
@@ -105,7 +110,11 @@
 }
 
 @media (max-width: 759px) {
-  .admin-medida { grid-template-columns: 1fr; }
+  .admin-medida { grid-template-columns: 1fr 1fr; }
+  .admin-medida [data-etiqueta],
+  .admin-medida [data-precio],
+  .admin-medida [data-plazo],
+  .admin-medida button { grid-column: 1 / -1; }
   .admin-item { grid-template-columns: 64px 1fr; }
   .admin-item .btn { grid-column: 1 / -1; }
 }

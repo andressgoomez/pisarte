@@ -16,13 +16,15 @@ Después abrí `http://127.0.0.1:4173`.
 
 Andrés carga alfombras en `http://127.0.0.1:4173/admin.html`.
 
-Si todavía no hay clave, el servidor crea una de desarrollo y la deja en `data/admin-desarrollo.txt`. Ese archivo no se sube al repositorio. La administración pide esa clave. Sin precio cargado, la ficha sigue a consulta.
+Si todavía no hay clave, el servidor crea una de desarrollo y la deja en `data/admin-desarrollo.txt`. Ese archivo no se sube al repositorio. La administración pide esa clave. Sin precio cargado, la ficha sigue a consulta. Cada medida puede tener plazo de 10, 15, 20 o 25 días, peso y medidas del bulto. Sin plazo cargado, la ficha no inventa un número.
+
+El envío por Correo Argentino no se cotiza en esta versión. La API de MiCorreo pide usuario, contraseña y el identificador de cliente, y la de PAQ.AR pide el código de acuerdo y la API key. Esas credenciales no están. El código postal queda en la ficha y el envío se confirma por WhatsApp.
 
 ## Qué incluye
 
 - Inicio con modelos en movimiento, modelos, proceso, preguntas y contacto.
-- Ficha en un recuadro: medida, tiempo aproximado de producción, si es para uno o para regalo, y código postal.
-- Botones de WhatsApp con modelo, medida, código postal y, si es regalo, la fecha.
+- Ficha en un recuadro: medida, plazo de producción de esa medida, si es para uno o para regalo, y código postal. El envío se confirma por WhatsApp.
+- Botones de WhatsApp con modelo, medida, precio estimativo, plazo, código postal y, si es regalo, la fecha.
 - Logo de PisArte en el encabezado y favicon.
 - Rulo, la mascota del taller, como detalle de marca.
 - Imágenes de ejemplo de alfombras, marcadas como tales.
