@@ -31,7 +31,7 @@
 }
 
 :root {
-  --alto-cabecera: 88px;
+  --alto-cabecera: 68px;
   --verde: #073f39;
   --verde-2: #0a3d37;
   --crema: #f4efe6;
@@ -117,10 +117,13 @@ a { color: var(--verde); }
 
 .marca img {
   display: block;
-  height: 76px;
   width: auto;
   flex: none;
 }
+
+.marca-isotipo { height: 44px; }
+
+.marca-palabra { height: 28px; }
 
 .menu-btn {
   min-width: var(--toque);
@@ -451,7 +454,7 @@ input, select, textarea {
 }
 
 @media (min-width: 980px) {
-  :root { --alto-cabecera: 104px; }
+  :root { --alto-cabecera: 76px; }
 
   .cabecera-inner,
   .contenido,
@@ -459,7 +462,9 @@ input, select, textarea {
     width: min(var(--max), calc(100% - 64px));
   }
 
-  .marca img { height: 92px; }
+  .marca-isotipo { height: 52px; }
+
+  .marca-palabra { height: 32px; }
 
   .menu-btn { display: none; }
 
