@@ -1,0 +1,70 @@
+{
+  "alfombras": [
+    {
+      "id": "tendencia",
+      "nombre": "Tendencia",
+      "colores": "Rosa y rojo",
+      "nota": "También hay una versión fucsia y beige roca, en 120 × 80 cm.",
+      "medidaReferencia": "120 × 100 cm",
+      "fotos": [
+        "img/ejemplos/tendencia-taller.png"
+      ],
+      "medidas": []
+    },
+    {
+      "id": "tinta",
+      "nombre": "Tinta",
+      "colores": "Blanco y negro, con manchas orgánicas",
+      "nota": "",
+      "medidaReferencia": "160 × 100 cm",
+      "fotos": [
+        "img/ejemplos/tinta-taller.png"
+      ],
+      "medidas": []
+    },
+    {
+      "id": "gambito-xl",
+      "nombre": "Gambito XL",
+      "colores": "Damero",
+      "nota": "",
+      "medidaReferencia": "185 × 90 cm",
+      "fotos": [
+        "img/ejemplos/gambito-xl-taller.png"
+      ],
+      "medidas": []
+    },
+    {
+      "id": "acido",
+      "nombre": "Ácido",
+      "colores": "Ondas rosa y azul intenso",
+      "nota": "",
+      "medidaReferencia": "150 × 100 cm",
+      "fotos": [
+        "img/ejemplos/acido-taller.png"
+      ],
+      "medidas": []
+    },
+    {
+      "id": "marco",
+      "nombre": "Marco",
+      "colores": "Negro y beige",
+      "nota": "",
+      "medidaReferencia": "120 × 100 cm",
+      "fotos": [
+        "img/ejemplos/marco-taller.png"
+      ],
+      "medidas": []
+    },
+    {
+      "id": "chicle",
+      "nombre": "Chicle",
+      "colores": "Damero rosa con manchas",
+      "nota": "",
+      "medidaReferencia": "200 × 150 cm",
+      "fotos": [
+        "img/ejemplos/chicle-taller.png"
+      ],
+      "medidas": []
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+__pycache__/
+data/admin-secreto.json
+data/admin-desarrollo.txt
+img/cargadas/

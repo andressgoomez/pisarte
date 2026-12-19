@@ -1,0 +1,111 @@
+.admin { background: var(--crema); }
+
+.admin .cta-nav {
+  color: var(--verde);
+  background: var(--crema);
+}
+
+.admin-main { padding: 28px 0 48px; }
+
+.admin-caja {
+  margin-top: 22px;
+  padding: 20px 16px;
+  border: 1px solid var(--linea-clara);
+  background: var(--crema-2);
+}
+
+.admin-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-lista {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.admin-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--linea-clara);
+  background: var(--crema);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-item img {
+  width: 72px;
+  height: 56px;
+  object-fit: cover;
+  background: #ead7b4;
+}
+
+.admin-item strong {
+  display: block;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.admin-form { margin-top: 18px; max-width: none; }
+
+.admin-etiqueta { font-weight: 700; margin-bottom: 8px; }
+
+.admin-fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-fotos figure {
+  margin: 0;
+  width: 96px;
+}
+
+.admin-fotos img {
+  width: 96px;
+  height: 74px;
+  object-fit: cover;
+  background: #ead7b4;
+}
+
+.admin-fotos button {
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--verde);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-medida {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin code {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 759px) {
+  .admin-medida { grid-template-columns: 1fr; }
+  .admin-item { grid-template-columns: 64px 1fr; }
+  .admin-item .btn { grid-column: 1 / -1; }
+}

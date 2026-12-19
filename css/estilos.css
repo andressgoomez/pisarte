@@ -793,13 +793,22 @@ input, select {
 
 .ficha-maximo { margin-bottom: 14px; }
 
-.plazo {
+.plazo,
+.precio-estimativo {
   margin: 0;
   padding: 10px 12px;
   background: #f0ddb8;
   color: var(--tinta);
   font-size: 0.95rem;
 }
+
+.precio-estimativo {
+  background: var(--verde);
+  color: var(--crema);
+  font-weight: 700;
+}
+
+.precio-pie { display: none; }
 
 .ficha .formulario { max-width: none; }
 
@@ -815,24 +824,31 @@ input, select {
   }
 
   .ficha-muestra {
-    padding: 12px 16px 0;
+    padding: 8px 16px 0;
   }
 
   .ficha-muestra img {
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 204px;
+    max-height: 108px;
     margin-inline: auto;
     object-fit: contain;
     object-position: center;
   }
 
   .ficha-muestra figcaption {
-    padding-inline: 0;
+    padding: 4px 0 0;
+    font-size: 0.75rem;
   }
 
-  .ficha-datos { grid-template-columns: 1fr; }
+  .ficha-datos { grid-template-columns: 1fr; margin-bottom: 6px; padding: 6px 0; gap: 6px; }
+
+  .ficha-maximo { margin-bottom: 8px; }
+
+  .ficha .formulario { gap: 8px; margin-top: 4px; }
+
+  .ficha .plazo { padding: 8px 10px; font-size: 0.88rem; }
 
   .ficha-scroll {
     padding-bottom: 28px;
@@ -840,6 +856,15 @@ input, select {
   }
 
   .ficha-cuerpo { padding-bottom: 24px; }
+
+  .ficha .precio-en-form { display: none; }
+
+  .ficha-pie .precio-pie {
+    display: block;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 979px) {
@@ -981,12 +1006,21 @@ input, select {
     align-items: start;
   }
 
+  .ficha {
+    max-height: calc(100vh - var(--alto-cabecera) - 12px);
+    margin: calc(var(--alto-cabecera) + 6px) auto 6px;
+  }
+
+  .ficha-cerrar-form { padding: 6px 12px; }
+
   .ficha-muestra { padding: 12px 8px 12px 20px; }
 
   .ficha-muestra img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
-    max-height: none;
+    max-height: 280px;
+    margin-inline: auto;
   }
 
   .ficha-muestra figcaption { padding-inline: 0; }
@@ -994,19 +1028,22 @@ input, select {
   .ficha-cuerpo {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 12px 24px 16px 12px;
+    gap: 6px;
+    padding: 12px 24px 12px 12px;
   }
 
-  .ficha h2 { font-size: 2rem; margin-bottom: 6px; }
+  .ficha h2 { font-size: 1.85rem; margin-bottom: 4px; }
 
-  .ficha-datos { grid-template-columns: 1fr 1fr; margin-bottom: 8px; padding: 8px 0; }
+  .ficha-datos { grid-template-columns: 1fr 1fr; margin-bottom: 6px; padding: 6px 0; }
 
-  .ficha-maximo { margin-bottom: 8px; }
+  .ficha-maximo { margin-bottom: 6px; }
 
-  .ficha .formulario { gap: 8px; }
+  .ficha .formulario { gap: 4px; margin-top: 2px; }
 
-  .ficha .plazo { padding: 8px 10px; }
+  .ficha .plazo,
+  .ficha .precio-estimativo { padding: 4px 10px; }
+
+  .ficha .opcion { min-height: 42px; }
 
   .ficha-pie { padding-inline: 24px; }
 }

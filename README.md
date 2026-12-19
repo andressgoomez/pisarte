@@ -7,10 +7,16 @@ Esta versión es para revisión. No está publicada.
 ## Cómo verla en local
 
 ```bash
-python3 -m http.server 4173
+python3 servidor.py
 ```
 
 Después abrí `http://127.0.0.1:4173`.
+
+## Administración
+
+Andrés carga alfombras en `http://127.0.0.1:4173/admin.html`.
+
+Si todavía no hay clave, el servidor crea una de desarrollo y la deja en `data/admin-desarrollo.txt`. Ese archivo no se sube al repositorio. La administración pide esa clave. Sin precio cargado, la ficha sigue a consulta.
 
 ## Qué incluye
 
@@ -23,7 +29,7 @@ Después abrí `http://127.0.0.1:4173`.
 
 ## Qué no incluye
 
-- Tabla de precios pública. Todo queda en «Pedir presupuesto».
+- Precios inventados. Solo se muestra el precio de venta que se cargue en administración, como estimativo. Si no hay precio, la ficha queda a consulta.
 - Carrito, cuentas ni cobro en la web.
 - Cursos.
 - Fotos reales de alfombras ni piezas marcadas como disponibles.

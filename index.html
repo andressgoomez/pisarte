@@ -366,6 +366,8 @@
           <a data-wa href="https://wa.me/5492212233562?text=Hola%2C%20quiero%20pedir%20un%20presupuesto.%0AModelo%3A%20%28a%20definir%29%0AMedida%20deseada%3A%20%0AC%C3%B3digo%20postal%3A%20">WhatsApp</a>
           ·
           <a href="#preguntas">Preguntas</a>
+          ·
+          <a href="admin.html">Administración</a>
         </p>
         <p class="nota">Versión de revisión. Todavía no está publicada. Las muestras visuales no son fotos de alfombras.</p>
       </div>
@@ -397,6 +399,8 @@
               Medida
               <select name="medida" data-ficha-select required></select>
             </label>
+            <input type="hidden" name="precio" data-ficha-precio-valor value="a consulta" />
+            <p class="precio-estimativo precio-en-form" data-ficha-precio>Elegí una medida para ver el precio estimativo.</p>
             <p class="plazo" data-ficha-plazo>Elegí una medida para ver el tiempo aproximado de producción.</p>
             <fieldset class="destino">
               <legend>¿Para quién es?</legend>
@@ -416,7 +420,8 @@
       </div>
       <div class="ficha-pie">
         <p class="aviso" data-aviso hidden></p>
-        <button class="btn btn-principal" type="submit" form="ficha-form">Pedí tu presupuesto</button>
+        <p class="precio-estimativo precio-pie" data-ficha-precio-pie>Elegí una medida para ver el precio estimativo.</p>
+        <button class="btn btn-principal" type="submit" form="ficha-form">Reservar por WhatsApp</button>
       </div>
     </dialog>
 

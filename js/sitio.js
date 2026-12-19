@@ -20,50 +20,8 @@ const MEDIDAS = [
   { etiqueta: "240 × 160 cm", ancho: 240, alto: 160 },
 ];
 
-const MODELOS = {
-  tendencia: {
-    nombre: "Tendencia",
-    medida: "120 × 100 cm",
-    colores: "Rosa y rojo",
-    nota: "También hay una versión fucsia y beige roca, en 120 × 80 cm.",
-    imagen: "img/ejemplos/tendencia-taller.png",
-  },
-  tinta: {
-    nombre: "Tinta",
-    medida: "160 × 100 cm",
-    colores: "Blanco y negro, con manchas orgánicas",
-    nota: "",
-    imagen: "img/ejemplos/tinta-taller.png",
-  },
-  "gambito-xl": {
-    nombre: "Gambito XL",
-    medida: "185 × 90 cm",
-    colores: "Damero",
-    nota: "",
-    imagen: "img/ejemplos/gambito-xl-taller.png",
-  },
-  acido: {
-    nombre: "Ácido",
-    medida: "150 × 100 cm",
-    colores: "Ondas rosa y azul intenso",
-    nota: "",
-    imagen: "img/ejemplos/acido-taller.png",
-  },
-  marco: {
-    nombre: "Marco",
-    medida: "120 × 100 cm",
-    colores: "Negro y beige",
-    nota: "",
-    imagen: "img/ejemplos/marco-taller.png",
-  },
-  chicle: {
-    nombre: "Chicle",
-    medida: "200 × 150 cm",
-    colores: "Damero rosa con manchas",
-    nota: "",
-    imagen: "img/ejemplos/chicle-taller.png",
-  },
-};
+let MODELOS = {};
+let CATALOGO = [];
 
 function prefiereMenosMovimiento() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,13 +60,30 @@ function hoyISO() {
   return `${ahora.getFullYear()}-${mes}-${dia}`;
 }
 
-function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "" } = {}) {
+function formatearPrecio(valor) {
+  return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(valor);
+}
+
+function precioDeMedida(modelo, etiqueta) {
+  const medida = (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta);
+  return medida && medida.precio ? medida.precio : null;
+}
+
+function textoPrecio(modelo, etiqueta) {
+  if (!etiqueta) return "Elegí una medida para ver el precio estimativo.";
+  const precio = precioDeMedida(modelo, etiqueta);
+  if (!precio) return "Precio estimativo: a consulta. Lo confirmamos por WhatsApp.";
+  return `Precio estimativo: ${formatearPrecio(precio)}. Puede actualizarse; lo confirmamos por WhatsApp.`;
+}
+
+function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "", precio = "" } = {}) {
   const lineas = [
-    "Hola, quiero pedir un presupuesto.",
+    "Hola, quiero reservar por WhatsApp.",
     `Modelo: ${modelo || "(a definir)"}`,
-    `Medida deseada: ${medida || ""}`,
-    `Código postal: ${codigoPostal || ""}`,
+    `Tamaño: ${medida || ""}`,
+    `Precio estimativo: ${precio || "a consulta"}`,
   ];
+  if (codigoPostal) lineas.push(`Código postal: ${codigoPostal}`);
   if (destino) lineas.push(`Para: ${destino}`);
   if (destino === "regalo" && fecha) lineas.push(`La necesito antes del: ${fechaArgentina(fecha)}`);
   return lineas.join("\n");
@@ -175,6 +150,7 @@ function datosDeFormulario(form) {
     codigoPostal: String(datos.get("codigoPostal") || "").trim(),
     destino: String(datos.get("destino") || "").trim(),
     fecha: String(datos.get("fecha") || "").trim(),
+    precio: String(datos.get("precio") || "").trim(),
   };
 }
 
@@ -207,16 +183,23 @@ function armarFormulario(form, alEnviar) {
   });
 }
 
-function llenarMedidas(select, preferida) {
+function medidasDeModelo(modelo) {
+  if (modelo?.medidas?.length) {
+    return modelo.medidas.map((medida) => medida.etiqueta);
+  }
+  return MEDIDAS.map((medida) => medida.etiqueta);
+}
+
+function llenarMedidas(select, preferida, modelo) {
   select.innerHTML = "";
   const vacia = document.createElement("option");
   vacia.value = "";
   vacia.textContent = "Elegí una medida";
   select.appendChild(vacia);
-  MEDIDAS.forEach((medida) => {
+  medidasDeModelo(modelo).forEach((etiqueta) => {
     const opcion = document.createElement("option");
-    opcion.value = medida.etiqueta;
-    opcion.textContent = medida.etiqueta;
+    opcion.value = etiqueta;
+    opcion.textContent = etiqueta;
     select.appendChild(opcion);
   });
   const otra = document.createElement("option");
@@ -228,23 +211,95 @@ function llenarMedidas(select, preferida) {
   }
 }
 
+function modeloDesdeCatalogo(item) {
+  return {
+    id: item.id,
+    nombre: item.nombre,
+    medida: item.medidaReferencia || item.medidas?.[0]?.etiqueta || "",
+    colores: item.colores || "",
+    nota: item.nota || "",
+    imagen: item.fotos?.[0] || "",
+    fotos: item.fotos || [],
+    medidas: item.medidas || [],
+  };
+}
+
+function tarjetaCarrusel(modelo) {
+  const boton = document.createElement("button");
+  boton.className = "lamina";
+  boton.type = "button";
+  boton.dataset.abrir = modelo.id;
+  boton.innerHTML = `<img alt="" width="1000" height="780" /><span class="lamina-datos"><span class="ejemplo">Estudio de ejemplo</span><strong></strong><span></span></span>`;
+  boton.querySelector("img").src = modelo.imagen;
+  boton.querySelector("strong").textContent = modelo.nombre;
+  boton.querySelector(".lamina-datos span:last-child").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  return boton;
+}
+
+function tarjetaModelo(modelo) {
+  const boton = document.createElement("button");
+  boton.className = "modelo";
+  boton.type = "button";
+  boton.dataset.abrir = modelo.id;
+  boton.id = `modelo-${modelo.id}`;
+  boton.innerHTML = `<span class="modelo-muestra"><img alt="" width="1000" height="780" /></span><span class="modelo-datos"><span class="estado">Por encargo</span><strong></strong><span class="meta"></span><span class="ejemplo">Estudio de ejemplo</span></span>`;
+  boton.querySelector("img").src = modelo.imagen;
+  boton.querySelector("strong").textContent = modelo.nombre;
+  boton.querySelector(".meta").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  return boton;
+}
+
+async function cargarCatalogo() {
+  try {
+    const respuesta = await fetch("/api/catalogo", { cache: "no-store" });
+    if (!respuesta.ok) return;
+    const datos = await respuesta.json();
+    CATALOGO = (datos.alfombras || []).map(modeloDesdeCatalogo);
+    MODELOS = Object.fromEntries(CATALOGO.map((modelo) => [modelo.id, modelo]));
+    const grupo = document.querySelector("[data-grupo]");
+    const grilla = document.querySelector(".modelos");
+    if (grupo && CATALOGO.length) {
+      grupo.innerHTML = "";
+      CATALOGO.forEach((modelo) => grupo.appendChild(tarjetaCarrusel(modelo)));
+    }
+    if (grilla && CATALOGO.length) {
+      grilla.innerHTML = "";
+      CATALOGO.forEach((modelo) => grilla.appendChild(tarjetaModelo(modelo)));
+    }
+  } catch (error) {
+    CATALOGO = [];
+  }
+}
+
 function armarFicha() {
   const dialogo = document.querySelector("[data-ficha]");
   if (!dialogo) return;
   const form = dialogo.querySelector("[data-form-ficha]");
   const select = dialogo.querySelector("[data-ficha-select]");
   const plazo = dialogo.querySelector("[data-ficha-plazo]");
+  const precio = dialogo.querySelector("[data-ficha-precio]");
+  const precioPie = dialogo.querySelector("[data-ficha-precio-pie]");
+  const precioCampo = dialogo.querySelector("[data-ficha-precio-valor]");
   let abridor = null;
+  let modeloAbierto = null;
 
   function actualizarPlazo() {
     plazo.textContent = select.value
       ? plazoDeMedida(select.value)
       : "Elegí una medida para ver el tiempo aproximado de producción.";
+    const texto = textoPrecio(modeloAbierto, select.value);
+    if (precio) precio.textContent = texto;
+    if (precioPie) precioPie.textContent = texto;
+    if (precioCampo) {
+      const valor = precioDeMedida(modeloAbierto, select.value);
+      precioCampo.value = valor ? formatearPrecio(valor) : "a consulta";
+    }
   }
 
   function abrir(id, origen) {
     const modelo = MODELOS[id];
     if (!modelo) return;
+    modeloAbierto = modelo;
     abridor = origen || null;
     dialogo.querySelector("[data-ficha-nombre]").textContent = modelo.nombre;
     dialogo.querySelector("[data-ficha-medida]").textContent = modelo.medida;
@@ -256,7 +311,7 @@ function armarFicha() {
     const nota = dialogo.querySelector("[data-ficha-nota]");
     nota.hidden = !modelo.nota;
     nota.textContent = modelo.nota;
-    llenarMedidas(select, modelo.medida);
+    llenarMedidas(select, modelo.medida, modelo);
     actualizarPlazo();
     form.querySelector('input[name="destino"][value="para mí"]').checked = true;
     form.querySelector('input[name="codigoPostal"]').value = "";
@@ -477,9 +532,10 @@ function armarCarrusel() {
   programar();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   aplicarEnlacesWhatsApp();
   armarMenu();
+  await cargarCatalogo();
   armarCarrusel();
   armarFicha();
   armarFormulario(document.querySelector("[data-form-presupuesto]"));
