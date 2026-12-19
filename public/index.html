@@ -125,13 +125,16 @@
         </div>
       </div>
 
-      <section class="bloque contenido" id="modelos">
+      <section class="bloque" id="modelos">
+        <div class="contenido">
         <p class="kicker">Ver modelos</p>
         <h2>Elegí una pieza y armá el pedido</h2>
         <p class="bajada">Cada modelo se ofrece por encargo. La medida y los colores de la ficha son de referencia: se pueden adaptar. Hoy, en una sola pieza, el máximo es 3 × 2 m.</p>
         <p class="nota">Los estudios de color no son fotos de alfombras. Cuando estén las fotos del taller, reemplazan estas muestras.</p>
+        </div>
 
-        <div class="modelos">
+        <div class="modelos-banda">
+        <div class="contenido modelos">
           <button class="modelo" type="button" data-abrir="tendencia" id="modelo-tendencia">
             <span class="modelo-muestra"><img src="img/ejemplos/tendencia-taller.png" alt="" width="1000" height="780" /></span>
             <span class="modelo-datos">
@@ -187,7 +190,9 @@
             </span>
           </button>
         </div>
+        </div>
 
+        <div class="contenido">
         <div class="medidas-taller">
           <h3>Medidas que se pueden pedir hoy</h3>
           <p>Estas son las medidas de trabajo actuales, sin pasar de 3 × 2 m. Si la tuya no está, la vemos por WhatsApp dentro de ese máximo.</p>
@@ -213,6 +218,7 @@
         </div>
 
         <p class="vacio">Todavía no hay piezas marcadas como disponibles. Botánica se suma cuando estén las fotos. Fuego / Groove todavía no tiene medida verificada.</p>
+        </div>
       </section>
 
       <section class="bloque proceso" id="proceso">
@@ -243,6 +249,14 @@
             </li>
           </ol>
           <img class="proceso-rulo" src="img/marca/rulo.png" alt="Rulo, la mascota de PisArte" width="868" height="956" />
+        </div>
+      </section>
+
+      <section class="bloque contenido resenas" id="resenas">
+        <p class="kicker">Opiniones</p>
+        <h2>Lo que digan del taller</h2>
+        <div class="resenas-vacio">
+          <p>Todavía no hay reseñas publicadas. Cuando haya opiniones del taller, se muestran acá. Este espacio no incluye textos de ejemplo presentados como reseñas.</p>
         </div>
       </section>
 
@@ -401,6 +415,7 @@
               Medida
               <select name="medida" data-ficha-select required></select>
             </label>
+            <div class="medidas-ficha" data-ficha-medidas role="group" aria-label="Medidas disponibles"></div>
             <input type="hidden" name="precio" data-ficha-precio-valor value="a consulta" />
             <input type="hidden" name="plazo" data-ficha-plazo-valor value="" />
             <p class="precio-estimativo precio-en-form" data-ficha-precio>Elegí una medida para ver el precio estimativo.</p>

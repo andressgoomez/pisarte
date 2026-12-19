@@ -87,6 +87,12 @@ function formatearPrecio(valor) {
   return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(valor);
 }
 
+function precioDesde(modelo) {
+  const precios = (modelo?.medidas || []).map((medida) => medida.precio).filter((precio) => precio > 0);
+  if (!precios.length) return "";
+  return `Desde ${formatearPrecio(Math.min(...precios))}`;
+}
+
 function precioDeMedida(modelo, etiqueta) {
   const medida = (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta);
   return medida && medida.precio ? medida.precio : null;
@@ -259,10 +265,11 @@ function tarjetaCarrusel(modelo) {
   boton.className = "lamina";
   boton.type = "button";
   boton.dataset.abrir = modelo.id;
-  boton.innerHTML = `<img alt="" width="1000" height="780" /><span class="lamina-datos"><span class="ejemplo">Estudio de ejemplo</span><strong></strong><span></span></span>`;
+  boton.innerHTML = `<img alt="" width="1000" height="780" /><span class="lamina-datos"><span class="ejemplo">Estudio de ejemplo</span><strong></strong><span></span><span class="precio-card"></span></span>`;
   boton.querySelector("img").src = modelo.imagen;
   boton.querySelector("strong").textContent = modelo.nombre;
-  boton.querySelector(".lamina-datos span:last-child").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  boton.querySelector(".lamina-datos span:nth-child(3)").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  boton.querySelector(".precio-card").textContent = precioDesde(modelo);
   return boton;
 }
 
@@ -272,10 +279,11 @@ function tarjetaModelo(modelo) {
   boton.type = "button";
   boton.dataset.abrir = modelo.id;
   boton.id = `modelo-${modelo.id}`;
-  boton.innerHTML = `<span class="modelo-muestra"><img alt="" width="1000" height="780" /></span><span class="modelo-datos"><span class="estado">Por encargo</span><strong></strong><span class="meta"></span><span class="ejemplo">Estudio de ejemplo</span></span>`;
+  boton.innerHTML = `<span class="modelo-muestra"><img alt="" width="1000" height="780" /></span><span class="modelo-datos"><span class="estado">Por encargo</span><strong></strong><span class="meta"></span><span class="precio-card"></span><span class="ejemplo">Estudio de ejemplo</span></span>`;
   boton.querySelector("img").src = modelo.imagen;
   boton.querySelector("strong").textContent = modelo.nombre;
   boton.querySelector(".meta").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  boton.querySelector(".precio-card").textContent = precioDesde(modelo);
   return boton;
 }
 
@@ -314,7 +322,34 @@ function armarFicha() {
   let abridor = null;
   let modeloAbierto = null;
 
+  function pintarMedidasFicha() {
+    const caja = dialogo.querySelector("[data-ficha-medidas]");
+    if (!caja) return;
+    caja.replaceChildren();
+    [...select.options].forEach((opcion) => {
+      if (!opcion.value) return;
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "medida-chip";
+      boton.dataset.medida = opcion.value;
+      boton.textContent = opcion.value.startsWith("Otra medida") ? "Otra medida" : opcion.value;
+      boton.setAttribute("aria-pressed", String(select.value === opcion.value));
+      boton.addEventListener("click", () => {
+        select.value = opcion.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      caja.appendChild(boton);
+    });
+  }
+
+  function marcarMedidasFicha() {
+    dialogo.querySelectorAll(".medida-chip").forEach((boton) => {
+      boton.setAttribute("aria-pressed", String(boton.dataset.medida === select.value));
+    });
+  }
+
   function actualizarPlazo() {
+    marcarMedidasFicha();
     plazo.textContent = plazoDeMedida(modeloAbierto, select.value);
     const texto = textoPrecio(modeloAbierto, select.value);
     if (precio) precio.textContent = texto;
@@ -342,6 +377,7 @@ function armarFicha() {
     nota.hidden = !modelo.nota;
     nota.textContent = modelo.nota;
     llenarMedidas(select, modelo.medida, modelo);
+    pintarMedidasFicha();
     actualizarPlazo();
     form.querySelector('input[name="destino"][value="para mí"]').checked = true;
     form.querySelector('input[name="codigoPostal"]').value = "";

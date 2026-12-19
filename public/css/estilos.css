@@ -216,7 +216,7 @@ p { margin: 0 0 16px; }
   font-size: 1.08rem;
 }
 
-.inicio { padding: 22px 0 8px; }
+.inicio { padding: 16px 0 4px; }
 
 .inicio-copy { padding-bottom: 4px; }
 
@@ -262,12 +262,12 @@ p { margin: 0 0 16px; }
 
 .btn-secundario:hover { background: rgba(7, 58, 53, 0.06); }
 
-.carrusel { margin-top: 18px; }
+.carrusel { margin-top: 8px; }
 
 .carrusel-marco {
-  border-block: 1px solid var(--verde-2);
-  background: var(--verde);
-  padding: 16px;
+  border-block: 0;
+  background: transparent;
+  padding: 8px 16px 4px;
 }
 
 .carrusel-ventana { overflow: hidden; }
@@ -307,12 +307,17 @@ p { margin: 0 0 16px; }
   grid-template-rows: auto auto;
   padding: 0;
   border: 0;
-  background: var(--crema-2);
+  background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
   overflow: hidden;
+  border-radius: 16px;
+  transition: transform 180ms ease;
 }
+
+.lamina:hover,
+.lamina:focus-visible { transform: translateY(-3px); }
 
 .lamina img {
   width: 100%;
@@ -321,6 +326,7 @@ p { margin: 0 0 16px; }
   object-fit: contain;
   object-position: center;
   background: #ead7b4;
+  border-radius: 16px;
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
@@ -329,7 +335,7 @@ p { margin: 0 0 16px; }
 .lamina-datos {
   display: grid;
   gap: 1px;
-  padding: 6px 8px 8px;
+  padding: 8px 2px 4px;
 }
 
 .lamina-datos strong {
@@ -339,7 +345,10 @@ p { margin: 0 0 16px; }
   line-height: 1;
 }
 
-.lamina-datos span:last-child { color: var(--suave); font-size: 0.7rem; }
+.lamina-datos span:nth-child(3) { color: var(--suave); font-size: 0.7rem; }
+
+.lamina .precio-card:empty,
+.modelo .precio-card:empty { display: none; }
 
 .lamina .ejemplo { display: none; }
 
@@ -363,15 +372,30 @@ p { margin: 0 0 16px; }
 .carrusel-controles .nota { margin: 0; flex: 1; }
 
 .carrusel-btn {
-  min-height: 42px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--borde);
-  background: transparent;
+  background: var(--crema-2);
   color: var(--verde);
   font-weight: 700;
   cursor: pointer;
 }
+
+.resenas {
+  background: var(--crema);
+}
+
+.resenas-vacio {
+  margin-top: 8px;
+  padding: 22px 20px;
+  border: 1px dashed var(--borde);
+  border-radius: 18px;
+  background: var(--crema-2);
+}
+
+.resenas-vacio p { margin: 0; color: var(--suave); }
 
 .cinta {
   overflow: hidden;
@@ -402,13 +426,20 @@ p { margin: 0 0 16px; }
 #modelos,
 #proceso,
 #preguntas,
+#resenas,
 #contacto { scroll-margin-top: calc(var(--alto-cabecera) + 12px); }
+
+.modelos-banda {
+  margin-top: 20px;
+  padding: 4px 0 8px;
+  background: transparent;
+}
 
 .modelos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 0;
 }
 
 .modelo {
@@ -416,20 +447,24 @@ p { margin: 0 0 16px; }
   grid-template-rows: auto auto;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--linea-clara);
-  background: var(--crema-2);
+  border: 0;
+  background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
+  border-radius: 16px;
+  transition: transform 180ms ease;
 }
 
-.modelo:hover { border-color: var(--verde); }
+.modelo:hover,
+.modelo:focus-visible { transform: translateY(-3px); }
 
 .modelo-muestra {
   display: grid;
   place-items: center;
   background: #ead7b4;
   overflow: hidden;
+  border-radius: 16px;
 }
 
 .modelo-muestra img {
@@ -444,7 +479,14 @@ p { margin: 0 0 16px; }
   display: grid;
   align-content: center;
   gap: 2px;
-  padding: 6px 7px 8px;
+  padding: 8px 2px 4px;
+}
+
+.modelo .precio-card,
+.lamina .precio-card {
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
 .modelo-datos strong {
@@ -765,6 +807,19 @@ select:focus {
   display: flex;
   flex-direction: column;
   position: fixed;
+  animation: ficha-entra 200ms ease-out;
+}
+
+.ficha::backdrop { animation: telon-entra 200ms ease-out; }
+
+@keyframes ficha-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes telon-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .ficha-scroll {
@@ -773,6 +828,42 @@ select:focus {
 }
 
 .ficha::backdrop { background: rgba(7, 58, 53, 0.62); }
+
+.ficha select[data-ficha-select] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.medidas-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.medida-chip {
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.medida-chip[aria-pressed="true"] {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--crema);
+}
 
 .ficha-tope {
   flex: none;
@@ -958,9 +1049,14 @@ select:focus {
 
   .ficha .plazo { padding: 8px 10px; font-size: 0.88rem; }
 
-  .ficha .formulario label:has(input[name="codigoPostal"]) { margin-top: 82px; }
+  .ficha .precio-en-form { display: none; }
 
-  .ficha-pie .precio-pie { display: none; }
+  .ficha-pie .precio-pie {
+    display: block;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
 }
 
 @media (max-width: 979px) {
@@ -986,6 +1082,7 @@ select:focus {
 
 @media (min-width: 760px) {
   .modelos { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .modelos-banda { padding: 20px 0 22px; }
   .carrusel-marco { padding-inline: 32px; }
   .lamina { grid-template-rows: auto auto; }
 }
@@ -1131,7 +1228,7 @@ select:focus {
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 280px;
+    max-height: 240px;
     margin-inline: auto;
   }
 
@@ -1151,6 +1248,10 @@ select:focus {
   .ficha-maximo { margin-bottom: 6px; }
 
   .ficha .formulario { gap: 4px; margin-top: 2px; }
+
+  .ficha .medida-chip { min-height: 30px; padding: 0 8px; font-size: 0.74rem; }
+
+  .ficha .medidas-ficha { gap: 4px; }
 
   .ficha .plazo,
   .ficha .precio-estimativo { padding: 4px 10px; }
@@ -1176,4 +1277,12 @@ select:focus {
   .lamina,
   .modelo,
   .btn { transition: none; }
+
+  .lamina:hover,
+  .lamina:focus-visible,
+  .modelo:hover,
+  .modelo:focus-visible { transform: none; }
+
+  .ficha[open],
+  .ficha::backdrop { animation: none; }
 }
