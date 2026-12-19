@@ -7,14 +7,10 @@ const MEDIDAS = [
   { etiqueta: "120 × 60 cm", ancho: 120, alto: 60 },
   { etiqueta: "120 × 80 cm", ancho: 120, alto: 80 },
   { etiqueta: "100 × 100 cm", ancho: 100, alto: 100 },
-  { etiqueta: "120 × 100 cm", ancho: 120, alto: 100 },
   { etiqueta: "150 × 100 cm", ancho: 150, alto: 100 },
-  { etiqueta: "160 × 100 cm", ancho: 160, alto: 100 },
   { etiqueta: "180 × 120 cm", ancho: 180, alto: 120 },
   { etiqueta: "150 × 150 cm", ancho: 150, alto: 150 },
-  { etiqueta: "185 × 90 cm", ancho: 185, alto: 90 },
   { etiqueta: "200 × 130 cm", ancho: 200, alto: 130 },
-  { etiqueta: "200 × 150 cm", ancho: 200, alto: 150 },
   { etiqueta: "220 × 145 cm", ancho: 220, alto: 145 },
   { etiqueta: "200 × 180 cm", ancho: 200, alto: 180 },
   { etiqueta: "240 × 160 cm", ancho: 240, alto: 160 },
@@ -217,7 +213,11 @@ function medidasDeModelo(modelo) {
   const etiquetas = modelo?.medidas?.length
     ? modelo.medidas.map((medida) => medida.etiqueta)
     : MEDIDAS.map((medida) => medida.etiqueta);
-  return etiquetas.filter((etiqueta) => medidaEntra(etiqueta));
+  return etiquetas.filter((etiqueta) => {
+    if (!medidaEntra(etiqueta)) return false;
+    if (!modelo?.medidas?.length) return true;
+    return Boolean(precioDeMedida(modelo, etiqueta));
+  });
 }
 
 function llenarMedidas(select, preferida, modelo) {

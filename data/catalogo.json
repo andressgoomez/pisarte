@@ -5,7 +5,7 @@
       "nombre": "Tendencia",
       "colores": "Rosa y rojo",
       "nota": "También hay una versión fucsia y beige roca, en 120 × 80 cm.",
-      "medidaReferencia": "120 × 100 cm",
+      "medidaReferencia": "120 × 80 cm",
       "fotos": [
         "img/ejemplos/tendencia-taller.png"
       ],
@@ -41,17 +41,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -64,16 +56,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {
@@ -118,7 +102,7 @@
       "nombre": "Tinta",
       "colores": "Blanco y negro, con manchas orgánicas",
       "nota": "",
-      "medidaReferencia": "160 × 100 cm",
+      "medidaReferencia": "150 × 100 cm",
       "fotos": [
         "img/ejemplos/tinta-taller.png"
       ],
@@ -154,17 +138,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -177,16 +153,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {
@@ -231,7 +199,7 @@
       "nombre": "Gambito XL",
       "colores": "Damero",
       "nota": "",
-      "medidaReferencia": "185 × 90 cm",
+      "medidaReferencia": "180 × 120 cm",
       "fotos": [
         "img/ejemplos/gambito-xl-taller.png"
       ],
@@ -267,17 +235,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -290,16 +250,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {
@@ -380,17 +332,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -403,16 +347,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {
@@ -457,7 +393,7 @@
       "nombre": "Marco",
       "colores": "Negro y beige",
       "nota": "",
-      "medidaReferencia": "120 × 100 cm",
+      "medidaReferencia": "120 × 80 cm",
       "fotos": [
         "img/ejemplos/marco-taller.png"
       ],
@@ -493,17 +429,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -516,16 +444,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {
@@ -570,7 +490,7 @@
       "nombre": "Chicle",
       "colores": "Damero rosa con manchas",
       "nota": "",
-      "medidaReferencia": "200 × 150 cm",
+      "medidaReferencia": "200 × 130 cm",
       "fotos": [
         "img/ejemplos/chicle-taller.png"
       ],
@@ -606,17 +526,9 @@
           "plazoDias": 10
         },
         {
-          "etiqueta": "120 × 100 cm",
-          "plazoDias": 15
-        },
-        {
           "etiqueta": "150 × 100 cm",
           "precio": 325000,
           "plazoDias": 15
-        },
-        {
-          "etiqueta": "160 × 100 cm",
-          "plazoDias": 20
         },
         {
           "etiqueta": "180 × 120 cm",
@@ -629,16 +541,8 @@
           "plazoDias": 15
         },
         {
-          "etiqueta": "185 × 90 cm",
-          "plazoDias": 20
-        },
-        {
           "etiqueta": "200 × 130 cm",
           "precio": 470000,
-          "plazoDias": 20
-        },
-        {
-          "etiqueta": "200 × 150 cm",
           "plazoDias": 20
         },
         {

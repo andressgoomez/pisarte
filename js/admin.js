@@ -60,7 +60,7 @@ function filaMedida(medida = {}) {
   const fila = document.createElement("div");
   fila.className = "admin-medida";
   fila.innerHTML = `
-    <input type="text" data-etiqueta placeholder="Ej: 120 × 100 cm" />
+    <input type="text" data-etiqueta placeholder="Ej: 150 × 100 cm" />
     <input type="number" data-precio min="1" step="1" placeholder="Precio por transferencia, si ya está" />
     <select data-plazo>
       <option value="">Plazo, si ya está</option>
