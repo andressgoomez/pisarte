@@ -455,6 +455,42 @@ function armarCarrusel() {
     return 6;
   }
 
+  function profundidad() {
+    const laminas = pista.querySelectorAll(".lamina");
+    if (prefiereMenosMovimiento()) {
+      laminas.forEach((lamina) => {
+        lamina.style.removeProperty("--giro");
+        lamina.style.removeProperty("--fondo");
+      });
+      return;
+    }
+    const caja = ventana.getBoundingClientRect();
+    const centro = caja.left + caja.width / 2;
+    laminas.forEach((lamina) => {
+      const r = lamina.getBoundingClientRect();
+      const desvio = (r.left + r.width / 2 - centro) / Math.max(caja.width, 1);
+      const giro = Math.max(-8, Math.min(8, desvio * -12));
+      const fondo = Math.max(0, 28 - Math.abs(desvio) * 64);
+      lamina.style.setProperty("--giro", `${giro.toFixed(2)}deg`);
+      lamina.style.setProperty("--fondo", `${fondo.toFixed(1)}px`);
+    });
+  }
+
+  let seguimiento = 0;
+  function seguirProfundidad(ms) {
+    window.cancelAnimationFrame(seguimiento);
+    if (prefiereMenosMovimiento()) {
+      profundidad();
+      return;
+    }
+    const fin = performance.now() + ms;
+    const paso = () => {
+      profundidad();
+      if (performance.now() < fin) seguimiento = window.requestAnimationFrame(paso);
+    };
+    seguimiento = window.requestAnimationFrame(paso);
+  }
+
   function medir() {
     const gap = 14;
     const cantidad = visibles();
@@ -467,8 +503,11 @@ function armarCarrusel() {
   }
 
   function colocar(animar, desplazamiento = 0) {
-    carrusel.classList.toggle("sin-transicion", !animar || prefiereMenosMovimiento());
+    const conMovimiento = animar && !prefiereMenosMovimiento();
+    carrusel.classList.toggle("sin-transicion", !conMovimiento);
     pista.style.transform = `translateX(${-indice * paso + desplazamiento}px)`;
+    if (conMovimiento) seguirProfundidad(1100);
+    else profundidad();
   }
 
   function normalizar() {
@@ -495,6 +534,8 @@ function armarCarrusel() {
     if (indice >= total || indice < 0) {
       normalizar();
       colocar(false);
+    } else {
+      profundidad();
     }
   });
 

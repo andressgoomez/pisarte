@@ -224,7 +224,8 @@ p { margin: 0 0 16px; }
   display: block;
   width: min(196px, 52vw);
   margin: 8px 0 0 auto;
-  filter: drop-shadow(0 16px 18px rgba(3, 44, 40, 0.18));
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 18px 20px rgba(3, 44, 40, 0.22));
 }
 
 .acciones {
@@ -270,12 +271,13 @@ p { margin: 0 0 16px; }
   padding: 8px 16px 4px;
 }
 
-.carrusel-ventana { overflow: hidden; }
-
 .carrusel-ventana {
   overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
+  perspective: 980px;
+  perspective-origin: 50% 42%;
+  padding: 16px 0 22px;
 }
 
 .carrusel.arrastrando .carrusel-ventana { cursor: grabbing; }
@@ -284,6 +286,7 @@ p { margin: 0 0 16px; }
   display: flex;
   gap: 14px;
   width: max-content;
+  transform-style: preserve-3d;
   transition: transform 1.05s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
 }
@@ -301,6 +304,8 @@ p { margin: 0 0 16px; }
 }
 
 .lamina {
+  --giro: 0deg;
+  --fondo: 0px;
   flex: 0 0 auto;
   width: 168px;
   display: grid;
@@ -311,13 +316,16 @@ p { margin: 0 0 16px; }
   color: inherit;
   text-align: left;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
   border-radius: 16px;
-  transition: transform 180ms ease;
+  transform: rotateY(var(--giro)) translateZ(var(--fondo));
+  transform-style: preserve-3d;
 }
 
 .lamina:hover,
-.lamina:focus-visible { transform: translateY(-3px); }
+.lamina:focus-visible {
+  transform: rotateY(var(--giro)) translateY(-8px) translateZ(calc(var(--fondo) + 22px));
+}
 
 .lamina img {
   width: 100%;
@@ -330,6 +338,10 @@ p { margin: 0 0 16px; }
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
+  box-shadow:
+    0 1px 0 rgba(255, 246, 230, 0.7) inset,
+    0 10px 0 #d7c09a,
+    0 18px 28px rgba(7, 58, 53, 0.18);
 }
 
 .lamina-datos {
@@ -397,28 +409,68 @@ p { margin: 0 0 16px; }
 
 .resenas-vacio p { margin: 0; color: var(--suave); }
 
-.cinta {
+.cintas {
+  position: relative;
   overflow: hidden;
+  margin-top: 10px;
+  padding: 42px 0 48px;
+}
+
+.cinta {
+  position: relative;
+  width: 112%;
+  margin-left: -6%;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(7, 58, 53, 0.16);
+}
+
+.cinta-alta {
+  z-index: 2;
   background: var(--verde);
   color: var(--crema);
-  margin-top: 18px;
+  transform: rotate(-2.2deg);
+}
+
+.cinta-baja {
+  z-index: 1;
+  margin-top: 22px;
+  background: var(--durazno);
+  color: var(--verde);
+  transform: rotate(1.8deg);
 }
 
 .cinta-pista {
   display: flex;
+  align-items: center;
   gap: 28px;
   width: max-content;
-  padding: 12px 0;
-  animation: correr 28s linear infinite;
+  padding: 14px 0;
+  animation: correr 32s linear infinite;
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
+.cinta-pista-vuelta { animation-name: correr-vuelta; animation-duration: 26s; }
+
 .cinta-pista span::after {
-  content: "·";
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
   margin-left: 28px;
-  color: var(--durazno);
+  border-radius: 50%;
+  background: var(--durazno);
+  vertical-align: 0.08em;
+}
+
+.cinta-baja .cinta-pista span::after { background: var(--verde); }
+
+@keyframes correr-vuelta {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 .bloque { padding: 56px 0 12px; }
@@ -442,6 +494,8 @@ p { margin: 0 0 16px; }
   margin-top: 0;
 }
 
+.modelos { perspective: 900px; }
+
 .modelo {
   display: grid;
   grid-template-rows: auto auto;
@@ -453,11 +507,12 @@ p { margin: 0 0 16px; }
   text-align: left;
   cursor: pointer;
   border-radius: 16px;
+  transform-style: preserve-3d;
   transition: transform 180ms ease;
 }
 
 .modelo:hover,
-.modelo:focus-visible { transform: translateY(-3px); }
+.modelo:focus-visible { transform: translateY(-6px) rotateX(4deg); }
 
 .modelo-muestra {
   display: grid;
@@ -465,6 +520,10 @@ p { margin: 0 0 16px; }
   background: #ead7b4;
   overflow: hidden;
   border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgba(255, 246, 230, 0.7) inset,
+    0 8px 0 #d7c09a,
+    0 16px 24px rgba(7, 58, 53, 0.16);
 }
 
 .modelo-muestra img {
@@ -1272,14 +1331,18 @@ select:focus {
 
   .carrusel-ventana { cursor: auto; }
 
-  .cinta { overflow-x: auto; }
+  .cintas { overflow-x: auto; }
 
   .lamina,
   .modelo,
   .btn { transition: none; }
 
+  .lamina,
   .lamina:hover,
-  .lamina:focus-visible,
+  .lamina:focus-visible {
+    transform: none;
+  }
+
   .modelo:hover,
   .modelo:focus-visible { transform: none; }
 
