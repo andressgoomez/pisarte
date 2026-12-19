@@ -1,15 +1,18 @@
 .admin { background: var(--crema); }
 
-.admin .cta-nav {
+.admin .cta-nav,
+.admin .cta-nav:hover {
   color: var(--verde);
   background: var(--crema);
 }
+
+.admin .cta-nav:hover { background: #fff6e4; }
 
 .admin-main { padding: 28px 0 48px; }
 
 .admin-caja {
   margin-top: 22px;
-  padding: 20px 16px;
+  padding: 22px 18px 20px;
   border: 1px solid var(--linea-clara);
   background: var(--crema-2);
 }
@@ -33,7 +36,7 @@
   gap: 12px;
   align-items: center;
   width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid var(--linea-clara);
   background: var(--crema);
   color: inherit;
@@ -41,11 +44,14 @@
   cursor: pointer;
 }
 
+.admin-item:hover { border-color: var(--verde); }
+
 .admin-item img {
   width: 72px;
   height: 56px;
-  object-fit: cover;
+  object-fit: contain;
   background: #ead7b4;
+  aspect-ratio: auto;
 }
 
 .admin-item strong {
@@ -73,7 +79,7 @@
 .admin-fotos img {
   width: 96px;
   height: 74px;
-  object-fit: cover;
+  object-fit: contain;
   background: #ead7b4;
 }
 
