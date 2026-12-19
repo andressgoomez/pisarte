@@ -358,44 +358,48 @@
       <form method="dialog" class="ficha-cerrar-form">
         <button class="ficha-cerrar" type="submit" aria-label="Cerrar ficha">Cerrar</button>
       </form>
-      <figure class="ficha-muestra">
-        <img data-ficha-img src="img/ejemplos/tinta-taller.png" alt="Estudio de ejemplo. No es una foto de una alfombra de PisArte." width="1000" height="780" />
-        <figcaption>Estudio de ejemplo. La foto real se suma cuando esté autorizada.</figcaption>
-      </figure>
-      <div class="ficha-cuerpo">
-        <div class="ficha-info">
-          <p class="estado">Por encargo</p>
-          <h2 id="ficha-nombre" data-ficha-nombre>Tinta</h2>
-          <div class="ficha-datos">
-            <p><span>Medida de referencia</span><strong data-ficha-medida>160 × 100 cm</strong></p>
-            <p><span>Colores</span><strong data-ficha-colores>Blanco y negro</strong></p>
+      <div class="ficha-scroll">
+        <figure class="ficha-muestra">
+          <img data-ficha-img src="img/ejemplos/tinta-taller.png" alt="Estudio de ejemplo. No es una foto de una alfombra de PisArte." width="1000" height="780" />
+          <figcaption>Estudio de ejemplo. La foto real se suma cuando esté autorizada.</figcaption>
+        </figure>
+        <div class="ficha-cuerpo">
+          <div class="ficha-info">
+            <p class="estado">Por encargo</p>
+            <h2 id="ficha-nombre" data-ficha-nombre>Tinta</h2>
+            <div class="ficha-datos">
+              <p><span>Medida de referencia</span><strong data-ficha-medida>160 × 100 cm</strong></p>
+              <p><span>Colores</span><strong data-ficha-colores>Blanco y negro</strong></p>
+            </div>
+            <p class="ficha-nota" data-ficha-nota hidden></p>
+            <p class="ficha-maximo">Se puede adaptar. En una sola pieza, el máximo actual es 3 × 1,80 m.</p>
           </div>
-          <p class="ficha-nota" data-ficha-nota hidden></p>
-          <p class="ficha-maximo">Se puede adaptar. En una sola pieza, el máximo actual es 3 × 1,80 m.</p>
+          <form class="formulario" id="ficha-form" data-form-ficha novalidate>
+            <input type="hidden" name="modelo" data-ficha-modelo value="Tinta" />
+            <label>
+              Medida
+              <select name="medida" data-ficha-select required></select>
+            </label>
+            <p class="plazo" data-ficha-plazo>Elegí una medida para ver el tiempo aproximado de producción.</p>
+            <fieldset class="destino">
+              <legend>¿Para quién es?</legend>
+              <label class="opcion"><input type="radio" name="destino" value="para mí" checked /> Para mí</label>
+              <label class="opcion"><input type="radio" name="destino" value="regalo" /> Para regalo</label>
+            </fieldset>
+            <label class="campo-fecha" data-campo-fecha hidden>
+              ¿Antes de qué fecha la necesitás?
+              <input name="fecha" type="date" />
+            </label>
+            <label>
+              Código postal
+              <input name="codigoPostal" type="text" inputmode="numeric" placeholder="Ej: 1900" autocomplete="postal-code" required />
+            </label>
+          </form>
         </div>
-        <form class="formulario" data-form-ficha novalidate>
-          <input type="hidden" name="modelo" data-ficha-modelo value="Tinta" />
-          <label>
-            Medida
-            <select name="medida" data-ficha-select required></select>
-          </label>
-          <p class="plazo" data-ficha-plazo>Elegí una medida para ver el tiempo aproximado de producción.</p>
-          <fieldset class="destino">
-            <legend>¿Para quién es?</legend>
-            <label class="opcion"><input type="radio" name="destino" value="para mí" checked /> Para mí</label>
-            <label class="opcion"><input type="radio" name="destino" value="regalo" /> Para regalo</label>
-          </fieldset>
-          <label class="campo-fecha" data-campo-fecha hidden>
-            ¿Antes de qué fecha la necesitás?
-            <input name="fecha" type="date" />
-          </label>
-          <label>
-            Código postal
-            <input name="codigoPostal" type="text" inputmode="numeric" placeholder="Ej: 1900" autocomplete="postal-code" required />
-          </label>
-          <p class="aviso" data-aviso hidden></p>
-          <button class="btn btn-principal" type="submit">Pedí tu presupuesto</button>
-        </form>
+      </div>
+      <div class="ficha-pie">
+        <p class="aviso" data-aviso hidden></p>
+        <button class="btn btn-principal" type="submit" form="ficha-form">Pedí tu presupuesto</button>
       </div>
     </dialog>
 

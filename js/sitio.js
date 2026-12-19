@@ -149,7 +149,7 @@ function armarMenu() {
 }
 
 function mostrarAviso(form, texto) {
-  const aviso = form.querySelector("[data-aviso]");
+  const aviso = form.querySelector("[data-aviso]") || form.closest("[data-ficha]")?.querySelector("[data-aviso]");
   if (!aviso) return;
   aviso.hidden = !texto;
   aviso.textContent = texto || "";
