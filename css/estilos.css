@@ -555,24 +555,66 @@ p { margin: 0 0 16px; }
   color: var(--suave);
 }
 
-.contacto { padding-bottom: 36px; }
+.contacto { padding-bottom: 48px; }
 
-.contacto-lado {
+.contacto .bajada a {
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contacto-grid {
+  display: grid;
+  gap: 16px;
   margin-top: 22px;
-  padding: 22px 20px;
+}
+
+.contacto-form {
+  max-width: none;
+  margin: 0;
+  padding: 20px 16px 18px;
   border: 1px solid var(--linea-clara);
   background: var(--crema-2);
 }
 
-.contacto-lado h3 { margin-bottom: 10px; }
+.contacto-lado {
+  padding: 22px 20px 20px;
+  background: var(--verde);
+  color: var(--crema);
+}
+
+.contacto-lado .kicker { color: var(--durazno); }
+
+.contacto-numero {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: var(--crema);
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.contacto-lado p { color: #f3e2c0; }
 
 .contacto-lado ul {
   margin: 0 0 18px;
   padding-left: 1.1rem;
-  color: var(--suave);
+  color: var(--crema);
 }
 
 .contacto-lado li + li { margin-top: 6px; }
+
+.contacto-lado .btn-principal {
+  background: var(--crema);
+  color: var(--verde);
+}
+
+.contacto-lado .contacto-extra,
+.contacto-lado .contacto-extra a { color: var(--durazno); }
+
+.contacto-lado .contacto-extra { margin: 14px 0 0; }
 
 .formulario {
   display: grid;
@@ -800,6 +842,17 @@ input, select {
   .ficha-cuerpo { padding-bottom: 24px; }
 }
 
+@media (max-width: 979px) {
+  .contacto-lado { order: -1; }
+}
+
+@media (max-width: 759px) {
+  .contacto-lado { padding: 18px 16px 16px; }
+  .contacto-lado p { margin-bottom: 10px; }
+  .contacto-lado ul { margin-bottom: 14px; }
+  .contacto-form { padding: 16px 14px 16px; }
+}
+
 @media (max-width: 759px) {
   .carrusel-controles .nota { display: none; }
   .inicio { padding-top: 16px; }
@@ -907,15 +960,20 @@ input, select {
   .pasos li + li { margin-top: 0; }
 
   .contacto-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-    gap: 36px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 18px;
+    align-items: stretch;
   }
 
-  .contacto-lado { margin-top: 42px; }
+  .contacto-form { padding: 24px 22px 22px; }
 
-  .contacto .formulario { max-width: none; }
+  .contacto-lado {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px 24px;
+  }
+
+  .contacto-lado .btn-principal { margin-top: auto; }
 
   .ficha-scroll {
     display: grid;
