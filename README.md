@@ -36,6 +36,6 @@ El envío por Correo Argentino no se cotiza en esta versión. La API de MiCorreo
 - Cursos.
 - Fotos reales de alfombras ni piezas marcadas como disponibles.
 
-El máximo actual en una sola pieza es 3 × 1,80 m.
+El máximo actual en una sola pieza es 3 × 2 m.
 
 Cuando haya fotos reales o confirmaciones comerciales, se reemplazan los marcadores de esta versión.

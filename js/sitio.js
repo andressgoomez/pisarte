@@ -208,8 +208,8 @@ function llenarMedidas(select, preferida, modelo) {
     select.appendChild(opcion);
   });
   const otra = document.createElement("option");
-  otra.value = "Otra medida, dentro de 3 × 1,80 m";
-  otra.textContent = "Otra medida, dentro de 3 × 1,80 m";
+  otra.value = "Otra medida, dentro de 3 × 2 m";
+  otra.textContent = "Otra medida, dentro de 3 × 2 m";
   select.appendChild(otra);
   if (preferida && [...select.options].some((opcion) => opcion.value === preferida)) {
     select.value = preferida;

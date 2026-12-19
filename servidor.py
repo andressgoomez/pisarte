@@ -83,7 +83,7 @@ def medida_valida(etiqueta):
     alto = float(hallazgo.group(2).replace(",", "."))
     lado_largo = max(ancho, alto)
     lado_corto = min(ancho, alto)
-    return lado_largo <= 300 and lado_corto <= 180
+    return lado_largo <= 300 and lado_corto <= 200
 
 
 def limpiar_catalogo(datos):
@@ -108,7 +108,7 @@ def limpiar_catalogo(datos):
         for medida in item.get("medidas") or []:
             etiqueta = str(medida.get("etiqueta") or "").strip()
             if not medida_valida(etiqueta):
-                raise ValueError(f"La medida de {nombre} tiene que entrar en 3 × 1,80 m.")
+                raise ValueError(f"La medida de {nombre} tiene que entrar en 3 × 2 m.")
             precio = medida.get("precio")
             if precio in ("", None):
                 precio = None
