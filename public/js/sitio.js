@@ -7,80 +7,61 @@ const MEDIDAS = [
   { etiqueta: "120 × 60 cm", ancho: 120, alto: 60 },
   { etiqueta: "120 × 80 cm", ancho: 120, alto: 80 },
   { etiqueta: "100 × 100 cm", ancho: 100, alto: 100 },
-  { etiqueta: "120 × 100 cm", ancho: 120, alto: 100 },
   { etiqueta: "150 × 100 cm", ancho: 150, alto: 100 },
-  { etiqueta: "160 × 100 cm", ancho: 160, alto: 100 },
   { etiqueta: "180 × 120 cm", ancho: 180, alto: 120 },
   { etiqueta: "150 × 150 cm", ancho: 150, alto: 150 },
-  { etiqueta: "185 × 90 cm", ancho: 185, alto: 90 },
   { etiqueta: "200 × 130 cm", ancho: 200, alto: 130 },
-  { etiqueta: "200 × 150 cm", ancho: 200, alto: 150 },
   { etiqueta: "220 × 145 cm", ancho: 220, alto: 145 },
   { etiqueta: "200 × 180 cm", ancho: 200, alto: 180 },
   { etiqueta: "240 × 160 cm", ancho: 240, alto: 160 },
+  { etiqueta: "200 × 200 cm", ancho: 200, alto: 200 },
+  { etiqueta: "250 × 200 cm", ancho: 250, alto: 200 },
+  { etiqueta: "280 × 200 cm", ancho: 280, alto: 200 },
+  { etiqueta: "300 × 200 cm", ancho: 300, alto: 200 },
 ];
 
-const MODELOS = {
-  tendencia: {
-    nombre: "Tendencia",
-    medida: "120 × 100 cm",
-    colores: "Rosa y rojo",
-    nota: "También hay una versión fucsia y beige roca, en 120 × 80 cm.",
-    imagen: "img/ejemplos/tendencia-taller.png",
-  },
-  tinta: {
-    nombre: "Tinta",
-    medida: "160 × 100 cm",
-    colores: "Blanco y negro, con manchas orgánicas",
-    nota: "",
-    imagen: "img/ejemplos/tinta-taller.png",
-  },
-  "gambito-xl": {
-    nombre: "Gambito XL",
-    medida: "185 × 90 cm",
-    colores: "Damero",
-    nota: "",
-    imagen: "img/ejemplos/gambito-xl-taller.png",
-  },
-  acido: {
-    nombre: "Ácido",
-    medida: "150 × 100 cm",
-    colores: "Ondas rosa y azul intenso",
-    nota: "",
-    imagen: "img/ejemplos/acido-taller.png",
-  },
-  marco: {
-    nombre: "Marco",
-    medida: "120 × 100 cm",
-    colores: "Negro y beige",
-    nota: "",
-    imagen: "img/ejemplos/marco-taller.png",
-  },
-  chicle: {
-    nombre: "Chicle",
-    medida: "200 × 150 cm",
-    colores: "Damero rosa con manchas",
-    nota: "",
-    imagen: "img/ejemplos/chicle-taller.png",
-  },
-};
+let MODELOS = {};
+let CATALOGO = [];
 
 function prefiereMenosMovimiento() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function areaM2(ancho, alto) {
-  return (ancho * alto) / 10000;
+function medidaCargada(modelo, etiqueta) {
+  return (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta) || null;
 }
 
-function plazoDeMedida(etiqueta) {
-  const medida = MEDIDAS.find((item) => item.etiqueta === etiqueta);
-  if (!medida) {
-    return "El plazo se confirma según la medida: unos 10 a 15 días hasta 1,5 m² y unos 15 a 20 días si es más grande, desde el inicio de elaboración.";
-  }
-  const grande = areaM2(medida.ancho, medida.alto) > 1.5;
-  const rango = grande ? "15 a 20 días" : "10 a 15 días";
-  return `Tiempo aproximado: ${rango}, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
+function ladosDeMedida(etiqueta) {
+  const hallazgo = String(etiqueta || "").match(/(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+  if (!hallazgo) return null;
+  return [Number(hallazgo[1].replace(",", ".")), Number(hallazgo[2].replace(",", "."))];
+}
+
+function medidaEntra(etiqueta) {
+  const lados = ladosDeMedida(etiqueta);
+  if (!lados) return false;
+  return Math.max(lados[0], lados[1]) <= 300 && Math.min(lados[0], lados[1]) <= 200;
+}
+
+function plazoPorLado(etiqueta) {
+  if (!medidaEntra(etiqueta)) return null;
+  const largo = Math.max(...ladosDeMedida(etiqueta));
+  if (largo <= 100) return 10;
+  if (largo <= 150) return 15;
+  if (largo <= 200) return 20;
+  return 25;
+}
+
+function plazoDeMedida(modelo, etiqueta) {
+  if (!etiqueta) return "Elegí una medida para ver el plazo aproximado.";
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias || plazoPorLado(etiqueta);
+  if (!plazo) return "El plazo aproximado de esta medida se confirma por WhatsApp.";
+  return `Plazo aproximado: ${plazo} días, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
+}
+
+function textoPlazoWhatsApp(modelo, etiqueta) {
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias || plazoPorLado(etiqueta);
+  return plazo ? `aproximado, ${plazo} días` : "aproximado, se confirma por WhatsApp";
 }
 
 function codigoPostalValido(valor) {
@@ -102,13 +83,38 @@ function hoyISO() {
   return `${ahora.getFullYear()}-${mes}-${dia}`;
 }
 
-function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "" } = {}) {
+function formatearPrecio(valor) {
+  return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(valor);
+}
+
+function precioDesde(modelo) {
+  const precios = (modelo?.medidas || []).map((medida) => medida.precio).filter((precio) => precio > 0);
+  if (!precios.length) return "";
+  return `Desde ${formatearPrecio(Math.min(...precios))}`;
+}
+
+function precioDeMedida(modelo, etiqueta) {
+  const medida = (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta);
+  return medida && medida.precio ? medida.precio : null;
+}
+
+function textoPrecio(modelo, etiqueta) {
+  if (!etiqueta) return "Elegí una medida para ver el precio estimativo.";
+  const precio = precioDeMedida(modelo, etiqueta);
+  if (!precio) return "Precio estimativo: a consulta. Lo confirmamos por WhatsApp.";
+  return `Precio estimativo por transferencia: ${formatearPrecio(precio)}. Lo confirmamos por WhatsApp.`;
+}
+
+function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "", precio = "", plazo = "" } = {}) {
   const lineas = [
-    "Hola, quiero pedir un presupuesto.",
+    "Hola, quiero reservar por WhatsApp.",
     `Modelo: ${modelo || "(a definir)"}`,
-    `Medida deseada: ${medida || ""}`,
-    `Código postal: ${codigoPostal || ""}`,
+    `Tamaño: ${medida || ""}`,
+    `Precio estimativo por transferencia: ${precio || "a consulta"}`,
   ];
+  if (plazo) lineas.push(`Plazo ${plazo}`);
+  if (codigoPostal) lineas.push(`Código postal: ${codigoPostal}`);
+  lineas.push("Envío: se confirma por WhatsApp");
   if (destino) lineas.push(`Para: ${destino}`);
   if (destino === "regalo" && fecha) lineas.push(`La necesito antes del: ${fechaArgentina(fecha)}`);
   return lineas.join("\n");
@@ -175,6 +181,8 @@ function datosDeFormulario(form) {
     codigoPostal: String(datos.get("codigoPostal") || "").trim(),
     destino: String(datos.get("destino") || "").trim(),
     fecha: String(datos.get("fecha") || "").trim(),
+    precio: String(datos.get("precio") || "").trim(),
+    plazo: String(datos.get("plazo") || "").trim() || textoPlazoWhatsApp(null, String(datos.get("medida") || "").trim()),
   };
 }
 
@@ -207,24 +215,97 @@ function armarFormulario(form, alEnviar) {
   });
 }
 
-function llenarMedidas(select, preferida) {
+function medidasDeModelo(modelo) {
+  const etiquetas = modelo?.medidas?.length
+    ? modelo.medidas.map((medida) => medida.etiqueta)
+    : MEDIDAS.map((medida) => medida.etiqueta);
+  return etiquetas.filter((etiqueta) => {
+    if (!medidaEntra(etiqueta)) return false;
+    if (!modelo?.medidas?.length) return true;
+    return Boolean(precioDeMedida(modelo, etiqueta));
+  });
+}
+
+function llenarMedidas(select, preferida, modelo) {
   select.innerHTML = "";
   const vacia = document.createElement("option");
   vacia.value = "";
   vacia.textContent = "Elegí una medida";
   select.appendChild(vacia);
-  MEDIDAS.forEach((medida) => {
+  medidasDeModelo(modelo).forEach((etiqueta) => {
     const opcion = document.createElement("option");
-    opcion.value = medida.etiqueta;
-    opcion.textContent = medida.etiqueta;
+    opcion.value = etiqueta;
+    opcion.textContent = etiqueta;
     select.appendChild(opcion);
   });
   const otra = document.createElement("option");
-  otra.value = "Otra medida, dentro de 3 × 1,80 m";
-  otra.textContent = "Otra medida, dentro de 3 × 1,80 m";
+  otra.value = "Otra medida, dentro de 3 × 2 m";
+  otra.textContent = "Otra medida, dentro de 3 × 2 m";
   select.appendChild(otra);
   if (preferida && [...select.options].some((opcion) => opcion.value === preferida)) {
     select.value = preferida;
+  }
+}
+
+function modeloDesdeCatalogo(item) {
+  return {
+    id: item.id,
+    nombre: item.nombre,
+    medida: item.medidaReferencia || item.medidas?.[0]?.etiqueta || "",
+    colores: item.colores || "",
+    nota: item.nota || "",
+    imagen: item.fotos?.[0] || "",
+    fotos: item.fotos || [],
+    medidas: item.medidas || [],
+  };
+}
+
+function tarjetaCarrusel(modelo) {
+  const boton = document.createElement("button");
+  boton.className = "lamina";
+  boton.type = "button";
+  boton.dataset.abrir = modelo.id;
+  boton.innerHTML = `<img alt="" width="1000" height="780" /><span class="lamina-datos"><span class="ejemplo">Estudio de ejemplo</span><strong></strong><span></span><span class="precio-card"></span></span>`;
+  boton.querySelector("img").src = modelo.imagen;
+  boton.querySelector("strong").textContent = modelo.nombre;
+  boton.querySelector(".lamina-datos span:nth-child(3)").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  boton.querySelector(".precio-card").textContent = precioDesde(modelo);
+  return boton;
+}
+
+function tarjetaModelo(modelo) {
+  const boton = document.createElement("button");
+  boton.className = "modelo";
+  boton.type = "button";
+  boton.dataset.abrir = modelo.id;
+  boton.id = `modelo-${modelo.id}`;
+  boton.innerHTML = `<span class="modelo-muestra"><img alt="" width="1000" height="780" /></span><span class="modelo-datos"><span class="estado">Por encargo</span><strong></strong><span class="meta"></span><span class="precio-card"></span><span class="ejemplo">Estudio de ejemplo</span></span>`;
+  boton.querySelector("img").src = modelo.imagen;
+  boton.querySelector("strong").textContent = modelo.nombre;
+  boton.querySelector(".meta").textContent = `${modelo.medida}${modelo.colores ? " · " + modelo.colores : ""}`;
+  boton.querySelector(".precio-card").textContent = precioDesde(modelo);
+  return boton;
+}
+
+async function cargarCatalogo() {
+  try {
+    const respuesta = await fetch("/api/catalogo", { cache: "no-store" });
+    if (!respuesta.ok) return;
+    const datos = await respuesta.json();
+    CATALOGO = (datos.alfombras || []).map(modeloDesdeCatalogo);
+    MODELOS = Object.fromEntries(CATALOGO.map((modelo) => [modelo.id, modelo]));
+    const grupo = document.querySelector("[data-grupo]");
+    const grilla = document.querySelector(".modelos");
+    if (grupo && CATALOGO.length) {
+      grupo.innerHTML = "";
+      CATALOGO.forEach((modelo) => grupo.appendChild(tarjetaCarrusel(modelo)));
+    }
+    if (grilla && CATALOGO.length) {
+      grilla.innerHTML = "";
+      CATALOGO.forEach((modelo) => grilla.appendChild(tarjetaModelo(modelo)));
+    }
+  } catch (error) {
+    CATALOGO = [];
   }
 }
 
@@ -234,17 +315,56 @@ function armarFicha() {
   const form = dialogo.querySelector("[data-form-ficha]");
   const select = dialogo.querySelector("[data-ficha-select]");
   const plazo = dialogo.querySelector("[data-ficha-plazo]");
+  const precio = dialogo.querySelector("[data-ficha-precio]");
+  const precioPie = dialogo.querySelector("[data-ficha-precio-pie]");
+  const precioCampo = dialogo.querySelector("[data-ficha-precio-valor]");
+  const plazoCampo = dialogo.querySelector("[data-ficha-plazo-valor]");
   let abridor = null;
+  let modeloAbierto = null;
+
+  function pintarMedidasFicha() {
+    const caja = dialogo.querySelector("[data-ficha-medidas]");
+    if (!caja) return;
+    caja.replaceChildren();
+    [...select.options].forEach((opcion) => {
+      if (!opcion.value) return;
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "medida-chip";
+      boton.dataset.medida = opcion.value;
+      boton.textContent = opcion.value.startsWith("Otra medida") ? "Otra medida" : opcion.value;
+      boton.setAttribute("aria-pressed", String(select.value === opcion.value));
+      boton.addEventListener("click", () => {
+        select.value = opcion.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      caja.appendChild(boton);
+    });
+  }
+
+  function marcarMedidasFicha() {
+    dialogo.querySelectorAll(".medida-chip").forEach((boton) => {
+      boton.setAttribute("aria-pressed", String(boton.dataset.medida === select.value));
+    });
+  }
 
   function actualizarPlazo() {
-    plazo.textContent = select.value
-      ? plazoDeMedida(select.value)
-      : "Elegí una medida para ver el tiempo aproximado de producción.";
+    marcarMedidasFicha();
+    plazo.textContent = plazoDeMedida(modeloAbierto, select.value);
+    const texto = textoPrecio(modeloAbierto, select.value);
+    if (precio) precio.textContent = texto;
+    if (precioPie) precioPie.textContent = texto;
+    if (precioCampo) {
+      const valor = precioDeMedida(modeloAbierto, select.value);
+      precioCampo.value = valor ? formatearPrecio(valor) : "a consulta";
+    }
+    if (plazoCampo) plazoCampo.value = select.value ? textoPlazoWhatsApp(modeloAbierto, select.value) : "";
   }
 
   function abrir(id, origen) {
     const modelo = MODELOS[id];
     if (!modelo) return;
+    modeloAbierto = modelo;
     abridor = origen || null;
     dialogo.querySelector("[data-ficha-nombre]").textContent = modelo.nombre;
     dialogo.querySelector("[data-ficha-medida]").textContent = modelo.medida;
@@ -256,23 +376,28 @@ function armarFicha() {
     const nota = dialogo.querySelector("[data-ficha-nota]");
     nota.hidden = !modelo.nota;
     nota.textContent = modelo.nota;
-    llenarMedidas(select, modelo.medida);
+    llenarMedidas(select, modelo.medida, modelo);
+    pintarMedidasFicha();
     actualizarPlazo();
     form.querySelector('input[name="destino"][value="para mí"]').checked = true;
     form.querySelector('input[name="codigoPostal"]').value = "";
     sincronizarFecha(form);
     mostrarAviso(form, "");
+    const scrollY = window.scrollY;
     if (typeof dialogo.showModal === "function") dialogo.showModal();
     else dialogo.setAttribute("open", "");
     document.body.classList.add("ficha-abierta");
     dialogo.scrollTop = 0;
-    dialogo.querySelector(".ficha-cerrar").focus();
+    dialogo.querySelector(".ficha-cerrar").focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
   }
 
   function cerrar() {
+    const scrollY = window.scrollY;
     if (dialogo.open) dialogo.close();
     document.body.classList.remove("ficha-abierta");
-    if (abridor) abridor.focus();
+    if (abridor) abridor.focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
   }
 
   select.addEventListener("change", actualizarPlazo);
@@ -304,6 +429,7 @@ function armarCarrusel() {
   const grupo = pista?.querySelector("[data-grupo]");
   if (!carrusel || !pista || !marco || !grupo) return;
 
+  const ventana = carrusel.querySelector(".carrusel-ventana");
   const copia = grupo.cloneNode(true);
   copia.setAttribute("aria-hidden", "true");
   copia.removeAttribute("data-grupo");
@@ -324,15 +450,51 @@ function armarCarrusel() {
   let huboArrastre = false;
 
   function visibles() {
-    if (window.innerWidth < 760) return 1;
-    if (window.innerWidth < 1100) return 2;
-    return 4;
+    if (window.innerWidth < 760) return 3;
+    if (window.innerWidth < 1100) return 5;
+    return 6;
+  }
+
+  function profundidad() {
+    const laminas = pista.querySelectorAll(".lamina");
+    if (prefiereMenosMovimiento()) {
+      laminas.forEach((lamina) => {
+        lamina.style.removeProperty("--giro");
+        lamina.style.removeProperty("--fondo");
+      });
+      return;
+    }
+    const caja = ventana.getBoundingClientRect();
+    const centro = caja.left + caja.width / 2;
+    laminas.forEach((lamina) => {
+      const r = lamina.getBoundingClientRect();
+      const desvio = (r.left + r.width / 2 - centro) / Math.max(caja.width, 1);
+      const giro = Math.max(-8, Math.min(8, desvio * -12));
+      const fondo = Math.max(0, 28 - Math.abs(desvio) * 64);
+      lamina.style.setProperty("--giro", `${giro.toFixed(2)}deg`);
+      lamina.style.setProperty("--fondo", `${fondo.toFixed(1)}px`);
+    });
+  }
+
+  let seguimiento = 0;
+  function seguirProfundidad(ms) {
+    window.cancelAnimationFrame(seguimiento);
+    if (prefiereMenosMovimiento()) {
+      profundidad();
+      return;
+    }
+    const fin = performance.now() + ms;
+    const paso = () => {
+      profundidad();
+      if (performance.now() < fin) seguimiento = window.requestAnimationFrame(paso);
+    };
+    seguimiento = window.requestAnimationFrame(paso);
   }
 
   function medir() {
     const gap = 14;
     const cantidad = visibles();
-    const ancho = (marco.clientWidth - gap * (cantidad - 1)) / cantidad;
+    const ancho = (ventana.clientWidth - gap * (cantidad - 1)) / cantidad;
     pista.querySelectorAll(".lamina").forEach((lamina) => {
       lamina.style.width = `${ancho}px`;
     });
@@ -341,8 +503,11 @@ function armarCarrusel() {
   }
 
   function colocar(animar, desplazamiento = 0) {
-    carrusel.classList.toggle("sin-transicion", !animar || prefiereMenosMovimiento());
+    const conMovimiento = animar && !prefiereMenosMovimiento();
+    carrusel.classList.toggle("sin-transicion", !conMovimiento);
     pista.style.transform = `translateX(${-indice * paso + desplazamiento}px)`;
+    if (conMovimiento) seguirProfundidad(1100);
+    else profundidad();
   }
 
   function normalizar() {
@@ -369,6 +534,8 @@ function armarCarrusel() {
     if (indice >= total || indice < 0) {
       normalizar();
       colocar(false);
+    } else {
+      profundidad();
     }
   });
 
@@ -477,9 +644,10 @@ function armarCarrusel() {
   programar();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   aplicarEnlacesWhatsApp();
   armarMenu();
+  await cargarCatalogo();
   armarCarrusel();
   armarFicha();
   armarFormulario(document.querySelector("[data-form-presupuesto]"));

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administración | PisArte Alfombras</title>
+    <link rel="icon" href="img/marca/favicon-pisarte.png" type="image/png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin">
+    <header class="cabecera">
+      <div class="cabecera-inner">
+        <a class="marca" href="index.html">
+          <img class="marca-isotipo" src="img/marca/isotipo-pisarte.png" alt="" width="292" height="284" />
+          <img class="marca-palabra" src="img/marca/pisarte-wordmark.png" alt="PisArte Alfombras" width="614" height="128" />
+        </a>
+        <a class="btn btn-principal cta-nav" href="index.html">Ver la web</a>
+      </div>
+    </header>
+
+    <main class="contenido admin-main">
+      <p class="kicker">Administración</p>
+      <h1>Cargar alfombras</h1>
+      <p class="bajada">Acá cargás una foto, nombre, medidas, precio de venta, plazo y bulto. No se cargan costos del taller.</p>
+
+      <section class="admin-caja" data-login hidden>
+        <h2>Administración</h2>
+        <p class="aviso" data-aviso-login>La administración se abre con el ingreso de Grok Build. No hay una clave aparte.</p>
+      </section>
+
+      <section class="admin-caja" data-panel hidden>
+        <div class="admin-barra">
+          <h2>Alfombras</h2>
+        </div>
+        <p class="nota">El precio de venta es el estimativo por transferencia. Si una medida no tiene precio, la ficha sigue a consulta.</p>
+        <div class="admin-lista" data-lista></div>
+        <button class="btn btn-secundario" type="button" data-nueva>Agregar alfombra</button>
+
+        <form class="formulario admin-form" data-form-alfombra hidden>
+          <h3 data-form-titulo>Nueva alfombra</h3>
+          <input type="hidden" name="id" />
+          <label>
+            Nombre
+            <input name="nombre" type="text" required />
+          </label>
+          <label>
+            Colores
+            <input name="colores" type="text" />
+          </label>
+          <label>
+            Nota
+            <input name="nota" type="text" />
+          </label>
+          <label>
+            Medida de referencia
+            <input name="medidaReferencia" type="text" placeholder="150 × 100 cm" />
+          </label>
+          <div>
+            <p class="admin-etiqueta">Foto</p>
+            <div class="admin-fotos" data-fotos></div>
+            <input name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-foto hidden />
+            <button class="btn btn-secundario" type="button" data-elegir-foto>Elegir foto</button>
+          </div>
+          <div>
+            <p class="admin-etiqueta">Medidas, precio de venta, plazo y bulto</p>
+            <p class="nota">Cada medida tiene que entrar en 3 × 2 m. El plazo es aproximado, según el lado más largo: 10 días hasta 1 m, 15 hasta 1,50 m, 20 hasta 2 m y 25 hasta 3 × 2 m. El peso y las medidas del bulto quedan cargados para cuando se pueda cotizar el envío.</p>
+            <div data-medidas></div>
+            <button class="btn btn-secundario" type="button" data-medida>Agregar medida</button>
+          </div>
+          <p class="aviso" data-aviso-form hidden></p>
+          <p class="nota" data-ok hidden>Guardado. Ya se ve en la web.</p>
+          <div class="admin-acciones">
+            <button class="btn btn-principal" type="submit">Guardar</button>
+            <button class="btn btn-secundario" type="button" data-cancelar>Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

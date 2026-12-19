@@ -1,0 +1,586 @@
+{
+  "alfombras": [
+    {
+      "id": "tendencia",
+      "nombre": "Tendencia",
+      "colores": "Rosa y rojo",
+      "nota": "También hay una versión fucsia y beige roca, en 120 × 80 cm.",
+      "medidaReferencia": "120 × 80 cm",
+      "fotos": [
+        "img/ejemplos/tendencia-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    },
+    {
+      "id": "tinta",
+      "nombre": "Tinta",
+      "colores": "Blanco y negro, con manchas orgánicas",
+      "nota": "",
+      "medidaReferencia": "150 × 100 cm",
+      "fotos": [
+        "img/ejemplos/tinta-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    },
+    {
+      "id": "gambito-xl",
+      "nombre": "Gambito XL",
+      "colores": "Damero",
+      "nota": "",
+      "medidaReferencia": "180 × 120 cm",
+      "fotos": [
+        "img/ejemplos/gambito-xl-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    },
+    {
+      "id": "acido",
+      "nombre": "Ácido",
+      "colores": "Ondas rosa y azul intenso",
+      "nota": "",
+      "medidaReferencia": "150 × 100 cm",
+      "fotos": [
+        "img/ejemplos/acido-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    },
+    {
+      "id": "marco",
+      "nombre": "Marco",
+      "colores": "Negro y beige",
+      "nota": "",
+      "medidaReferencia": "120 × 80 cm",
+      "fotos": [
+        "img/ejemplos/marco-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    },
+    {
+      "id": "chicle",
+      "nombre": "Chicle",
+      "colores": "Damero rosa con manchas",
+      "nota": "",
+      "medidaReferencia": "200 × 130 cm",
+      "fotos": [
+        "img/ejemplos/chicle-taller.png"
+      ],
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000,
+          "plazoDias": 10
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000,
+          "plazoDias": 15
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000,
+          "plazoDias": 20
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999,
+          "plazoDias": 25
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000,
+          "plazoDias": 25
+        }
+      ]
+    }
+  ]
+}
