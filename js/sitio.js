@@ -312,10 +312,15 @@ function armarCarrusel() {
   pista.appendChild(copia);
 
   const total = grupo.querySelectorAll(".lamina").length;
+  const espera = 1600;
   let indice = 0;
   let paso = 0;
   let timer = 0;
   let pausado = false;
+  let arrastrando = false;
+  let inicioX = 0;
+  let ultimoX = 0;
+  let huboArrastre = false;
 
   function visibles() {
     if (window.innerWidth < 760) return 1;
@@ -334,9 +339,14 @@ function armarCarrusel() {
     colocar(false);
   }
 
-  function colocar(animar) {
+  function colocar(animar, desplazamiento = 0) {
     carrusel.classList.toggle("sin-transicion", !animar || prefiereMenosMovimiento());
-    pista.style.transform = `translateX(${-indice * paso}px)`;
+    pista.style.transform = `translateX(${-indice * paso + desplazamiento}px)`;
+  }
+
+  function normalizar() {
+    if (indice >= total) indice -= total;
+    if (indice < 0) indice += total;
   }
 
   function avanzar(direccion) {
@@ -354,30 +364,40 @@ function armarCarrusel() {
   }
 
   pista.addEventListener("transitionend", (evento) => {
-    if (evento.target !== pista) return;
-    if (indice >= total) {
-      indice -= total;
-      colocar(false);
-    } else if (indice < 0) {
-      indice += total;
+    if (evento.target !== pista || evento.propertyName !== "transform") return;
+    if (indice >= total || indice < 0) {
+      normalizar();
       colocar(false);
     }
   });
 
   function programar() {
-    window.clearInterval(timer);
+    window.clearTimeout(timer);
     if (prefiereMenosMovimiento()) return;
-    timer = window.setInterval(() => {
-      if (!pausado && !document.body.classList.contains("ficha-abierta")) avanzar(1);
-    }, 3800);
+    timer = window.setTimeout(() => {
+      if (!pausado && !arrastrando && !document.body.classList.contains("ficha-abierta") && !document.hidden) {
+        avanzar(1);
+      }
+      programar();
+    }, indice === 0 && pista.dataset.arranque !== "1" ? 900 : espera + 1050);
+    pista.dataset.arranque = "1";
+  }
+
+  function pausarUnRato() {
+    pausado = true;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      pausado = false;
+      programar();
+    }, 4200);
   }
 
   carrusel.querySelector("[data-carrusel-prev]")?.addEventListener("click", () => {
-    pausado = true;
+    pausarUnRato();
     avanzar(-1);
   });
   carrusel.querySelector("[data-carrusel-next]")?.addEventListener("click", () => {
-    pausado = true;
+    pausarUnRato();
     avanzar(1);
   });
 
@@ -385,34 +405,71 @@ function armarCarrusel() {
     pausado = true;
   });
   carrusel.addEventListener("mouseleave", () => {
-    pausado = false;
+    if (!arrastrando) {
+      pausado = false;
+      programar();
+    }
   });
   carrusel.addEventListener("focusin", () => {
     pausado = true;
   });
   carrusel.addEventListener("focusout", (evento) => {
-    if (!carrusel.contains(evento.relatedTarget)) pausado = false;
+    if (!carrusel.contains(evento.relatedTarget)) {
+      pausado = false;
+      programar();
+    }
   });
 
-  let inicioX = 0;
-  let huboArrastre = false;
+  marco.addEventListener("dragstart", (evento) => evento.preventDefault());
   marco.addEventListener("pointerdown", (evento) => {
-    inicioX = evento.clientX;
+    if (evento.pointerType === "mouse" && evento.button !== 0) return;
+    arrastrando = true;
     huboArrastre = false;
-  });
-  marco.addEventListener("pointerup", (evento) => {
-    const delta = evento.clientX - inicioX;
-    if (Math.abs(delta) < 40) return;
-    huboArrastre = true;
+    inicioX = evento.clientX;
+    ultimoX = evento.clientX;
     pausado = true;
-    avanzar(delta < 0 ? 1 : -1);
+    normalizar();
+    carrusel.classList.add("arrastrando");
+    marco.setPointerCapture?.(evento.pointerId);
+    colocar(false);
   });
+
+  marco.addEventListener("pointermove", (evento) => {
+    if (!arrastrando) return;
+    ultimoX = evento.clientX;
+    const delta = ultimoX - inicioX;
+    if (Math.abs(delta) > 6) huboArrastre = true;
+    colocar(false, delta);
+  });
+
+  function soltar(evento) {
+    if (!arrastrando) return;
+    const delta = (evento.clientX || ultimoX) - inicioX;
+    arrastrando = false;
+    carrusel.classList.remove("arrastrando");
+    if (Math.abs(delta) < 36) {
+      colocar(true);
+    } else if (delta < 0) {
+      avanzar(1);
+    } else {
+      avanzar(-1);
+    }
+    pausarUnRato();
+  }
+
+  marco.addEventListener("pointerup", soltar);
+  marco.addEventListener("pointercancel", soltar);
+
   carrusel.addEventListener("click", (evento) => {
     if (!huboArrastre) return;
     evento.preventDefault();
     evento.stopPropagation();
     huboArrastre = false;
   }, true);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) programar();
+  });
 
   window.addEventListener("resize", medir);
   medir();
