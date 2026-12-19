@@ -254,7 +254,14 @@ h1, h2, .chips, .bloque, .ficha, .catalogo, #contenido {
   border-color: #cbbba6;
 }
 
-.bloque, .catalogo, .ficha { padding: 36px 0 8px; }
+.bloque, .catalogo, .ficha { padding: 28px 0 12px; }
+
+.catalogo h1,
+.ficha h1 {
+  font-size: clamp(2.35rem, 7vw, 4.1rem);
+}
+
+.catalogo .bajada { margin-bottom: 10px; }
 
 .dos-col, .ficha-grid, .galeria-secundaria {
   display: grid;
@@ -334,6 +341,40 @@ h1, h2, .chips, .bloque, .ficha, .catalogo, #contenido {
 
 .pieza h3 { margin: 0 0 4px; }
 .pieza .meta { margin: 0; color: var(--suave); }
+
+.catalogo .pieza a {
+  padding: 20px 0;
+  gap: 18px;
+}
+
+.catalogo .pieza h3 {
+  font-size: 1.55rem;
+}
+
+.ficha-datos {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 8px;
+  padding: 18px 0;
+  border-top: 1px solid var(--linea-clara);
+  border-bottom: 1px solid var(--linea-clara);
+}
+
+.ficha-datos p { margin: 0; }
+
+.ficha-datos span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ficha .formulario { max-width: 28rem; }
+
+.ficha .muestra { max-width: 240px; }
 
 .estado {
   display: inline-block;
@@ -436,13 +477,9 @@ input, select, textarea {
 .oculto { display: none !important; }
 
 @media (max-width: 979px) {
-  .ficha-grid .muestra {
-    order: -1;
-    max-width: 112px;
-  }
-
-  .ficha .muestra figcaption {
-    display: none;
+  .ficha .muestra {
+    max-width: 148px;
+    margin-top: 4px;
   }
 }
 
@@ -502,8 +539,27 @@ input, select, textarea {
     gap: 40px;
   }
 
-  .ficha-grid { align-items: start; }
-  .ficha .muestra { max-width: 340px; justify-self: end; }
+  .catalogo,
+  .ficha { padding-top: 40px; }
+
+  .catalogo .lista-piezas {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+
+  .catalogo .pieza h3 { font-size: 1.8rem; }
+
+  .ficha-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .ficha .muestra {
+    max-width: 280px;
+    justify-self: end;
+    margin-top: 8px;
+  }
 
   .lista-piezas { grid-template-columns: 1fr 1fr 1fr; }
 }
