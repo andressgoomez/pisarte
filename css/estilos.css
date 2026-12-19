@@ -31,8 +31,8 @@
 }
 
 :root {
-  --alto-cabecera: 76px;
-  --verde: #032c28;
+  --alto-cabecera: 108px;
+  --verde: #053833;
   --verde-2: #0a3d37;
   --crema: #f4efe6;
   --crema-2: #fbf7f1;
@@ -114,32 +114,11 @@ a { color: var(--verde); }
   min-width: 0;
 }
 
-.marca-sello {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
+.marca img {
+  display: block;
+  height: 92px;
+  width: auto;
   flex: none;
-}
-
-.marca-texto {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.95;
-}
-
-.marca-nombre {
-  font-family: Outfit, sans-serif;
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.12em;
-}
-
-.marca-sub {
-  margin-top: 4px;
-  font-size: 0.62rem;
-  letter-spacing: 0.28em;
-  font-weight: 600;
-  color: #e7d3b0;
 }
 
 .menu-btn {
@@ -448,7 +427,7 @@ input, select, textarea {
   text-decoration: none;
 }
 
-.pie-marca img { width: 36px; height: 36px; }
+.pie-marca img { height: 72px; width: auto; }
 
 .oculto { display: none !important; }
 
@@ -471,7 +450,7 @@ input, select, textarea {
 }
 
 @media (min-width: 980px) {
-  :root { --alto-cabecera: 88px; }
+  :root { --alto-cabecera: 128px; }
 
   .cabecera-inner,
   .contenido,
@@ -479,8 +458,7 @@ input, select, textarea {
     width: min(var(--max), calc(100% - 64px));
   }
 
-  .marca-sello { width: 54px; height: 54px; }
-  .marca-nombre { font-size: 1.35rem; }
+  .marca img { height: 112px; }
 
   .menu-btn { display: none; }
 
