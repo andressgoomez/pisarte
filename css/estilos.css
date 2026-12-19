@@ -1,4 +1,5 @@
 :root {
+  --alto-cabecera: 92px;
   --fondo: #f4efe6;
   --superficie: #fbf8f3;
   --tinta: #1c2824;
@@ -24,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px);
 }
 
 body {
@@ -76,8 +78,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(244, 239, 230, 0.94);
-  backdrop-filter: blur(10px);
+  background: var(--fondo);
   border-bottom: 1px solid var(--linea);
 }
 
@@ -211,6 +212,17 @@ p {
 .ficha,
 .catalogo {
   padding: 28px 0 8px;
+}
+
+.kicker,
+h1,
+h2,
+.chips,
+.catalogo,
+.ficha,
+.bloque,
+#contenido {
+  scroll-margin-top: calc(var(--alto-cabecera) + 16px);
 }
 
 .hero-grid,
@@ -495,6 +507,10 @@ body:has([data-form-presupuesto]) .wa-fijo {
 }
 
 @media (min-width: 980px) {
+  :root {
+    --alto-cabecera: 84px;
+  }
+
   body {
     padding-bottom: 40px;
     font-size: 1.05rem;
