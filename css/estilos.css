@@ -31,8 +31,8 @@
 }
 
 :root {
-  --alto-cabecera: 108px;
-  --verde: #053833;
+  --alto-cabecera: 168px;
+  --verde: #073f39;
   --verde-2: #0a3d37;
   --crema: #f4efe6;
   --crema-2: #fbf7f1;
@@ -116,7 +116,7 @@ a { color: var(--verde); }
 
 .marca img {
   display: block;
-  height: 92px;
+  height: 148px;
   width: auto;
   flex: none;
 }
@@ -427,7 +427,7 @@ input, select, textarea {
   text-decoration: none;
 }
 
-.pie-marca img { height: 72px; width: auto; }
+.pie-marca img { height: 120px; width: auto; }
 
 .oculto { display: none !important; }
 
@@ -450,7 +450,7 @@ input, select, textarea {
 }
 
 @media (min-width: 980px) {
-  :root { --alto-cabecera: 128px; }
+  :root { --alto-cabecera: 208px; }
 
   .cabecera-inner,
   .contenido,
@@ -458,7 +458,7 @@ input, select, textarea {
     width: min(var(--max), calc(100% - 64px));
   }
 
-  .marca img { height: 112px; }
+  .marca img { height: 184px; }
 
   .menu-btn { display: none; }
 
