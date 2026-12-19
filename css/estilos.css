@@ -477,9 +477,10 @@ input, select, textarea {
 .oculto { display: none !important; }
 
 @media (max-width: 979px) {
-  .ficha .muestra {
-    max-width: 148px;
-    margin-top: 4px;
+  .ficha-grid .muestra {
+    order: -1;
+    max-width: 180px;
+    margin: 0 0 8px;
   }
 }
 
