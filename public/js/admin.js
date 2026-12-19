@@ -109,7 +109,8 @@ function abrirFormulario(alfombra) {
   formAlfombra.colores.value = alfombra?.colores || "";
   formAlfombra.nota.value = alfombra?.nota || "";
   formAlfombra.medidaReferencia.value = alfombra?.medidaReferencia || "";
-  fotos = [...(alfombra?.fotos || [])];
+  fotos = alfombra?.fotos?.[0] ? [alfombra.fotos[0]] : [];
+  document.querySelector("[data-elegir-foto]").textContent = fotos.length ? "Cambiar foto" : "Elegir foto";
   pintarFotos();
   cajaMedidas.innerHTML = "";
   (alfombra?.medidas?.length ? alfombra.medidas : [{}]).forEach(filaMedida);
@@ -140,8 +141,9 @@ document.querySelector("[data-foto]").addEventListener("change", async (evento) 
   cuerpo.append("foto", archivo);
   try {
     const datos = await pedir("/api/admin/foto", { method: "POST", body: cuerpo });
-    fotos.push(datos.ruta);
+    fotos = [datos.ruta];
     pintarFotos();
+    document.querySelector("[data-elegir-foto]").textContent = "Cambiar foto";
     evento.target.value = "";
   } catch (error) {
     aviso(formAlfombra.querySelector("[data-aviso-form]"), error.message);

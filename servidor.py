@@ -105,6 +105,7 @@ def limpiar_catalogo(datos):
                 fotos.append(ruta)
         if not fotos:
             raise ValueError(f"{nombre} necesita al menos una foto.")
+        fotos = fotos[:1]
         medidas = []
         for medida in item.get("medidas") or []:
             etiqueta = str(medida.get("etiqueta") or "").strip()

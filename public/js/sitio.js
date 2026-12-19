@@ -389,6 +389,7 @@ function armarCarrusel() {
   const grupo = pista?.querySelector("[data-grupo]");
   if (!carrusel || !pista || !marco || !grupo) return;
 
+  const ventana = carrusel.querySelector(".carrusel-ventana");
   const copia = grupo.cloneNode(true);
   copia.setAttribute("aria-hidden", "true");
   copia.removeAttribute("data-grupo");
@@ -409,15 +410,15 @@ function armarCarrusel() {
   let huboArrastre = false;
 
   function visibles() {
-    if (window.innerWidth < 760) return 1;
-    if (window.innerWidth < 1100) return 2;
-    return 4;
+    if (window.innerWidth < 760) return 2;
+    if (window.innerWidth < 1100) return 4;
+    return 6;
   }
 
   function medir() {
     const gap = 14;
     const cantidad = visibles();
-    const ancho = (marco.clientWidth - gap * (cantidad - 1)) / cantidad;
+    const ancho = (ventana.clientWidth - gap * (cantidad - 1)) / cantidad;
     pista.querySelectorAll(".lamina").forEach((lamina) => {
       lamina.style.width = `${ancho}px`;
     });
