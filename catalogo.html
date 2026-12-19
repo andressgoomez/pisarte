@@ -12,17 +12,16 @@
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <p class="aviso-revision">
-      <strong>Versión de revisión.</strong> Todavía no está publicada. Las imágenes son ejemplos, no fotos de alfombras de PisArte ni de clientes.
-    </p>
     <header class="cabecera">
       <div class="cabecera-inner">
         <a class="marca" href="index.html">
-          <img src="img/marca/logo-pisarte-recorte.jpg" alt="PisArte Alfombras" width="660" height="556" />
+          <img class="marca-sello" src="img/marca/logo-circulo.png" alt="" width="291" height="249" />
+          <span class="marca-texto">
+            <span class="marca-nombre">PISARTE</span>
+            <span class="marca-sub">ALFOMBRAS</span>
+          </span>
         </a>
-        <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="nav-principal">
-          Menú
-        </button>
+        <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="nav-principal">Menú</button>
         <nav class="nav" id="nav-principal" data-nav>
           <a href="index.html">Inicio</a>
           <a href="catalogo.html" aria-current="page">Catálogo</a>
@@ -36,12 +35,9 @@
     <main id="contenido" class="contenido catalogo">
       <p class="kicker">Catálogo</p>
       <h1>Diseños para encargar</h1>
-      <p class="bajada">
-        Cada ficha muestra la medida y los colores de la pieza de referencia. Se puede adaptar tamaño y colores. El precio se confirma por WhatsApp.
-      </p>
-      <p><span class="marcador">Imágenes de ejemplo</span> Todavía no hay fotos reales publicadas.</p>
+      <p class="bajada">Cada ficha muestra la medida y los colores de la pieza de referencia. Se puede adaptar tamaño y colores. El precio se confirma por WhatsApp.</p>
+      <p class="nota">Las miniaturas son muestras de ejemplo, hasta que estén las fotos reales.</p>
 
-      <h2>Por encargo</h2>
       <div class="chips" role="group" aria-label="Filtrar por tipo de diseño">
         <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
         <button class="chip" type="button" data-filtro="abstracto" aria-pressed="false">Abstractos</button>
@@ -51,83 +47,86 @@
         <button class="chip" type="button" data-filtro="geometrico" aria-pressed="false">Geométricos</button>
       </div>
 
-      <div class="grilla">
-        <article class="tarjeta" data-tipo="abstracto">
+      <div class="lista-piezas">
+        <article class="pieza" data-tipo="abstracto">
           <a href="disenos/tendencia.html">
-            <img src="img/ejemplos/tendencia.svg" alt="Imagen de ejemplo del modelo Tendencia" width="900" height="750" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/tendencia-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Tendencia</h3>
-              <p class="meta">Referencia: 120 × 100 cm · Rosa y rojo</p>
-            </div>
+              <p class="meta">120 × 100 cm · Rosa y rojo</p>
+            </span>
           </a>
         </article>
-        <article class="tarjeta" data-tipo="manchas">
+        <article class="pieza" data-tipo="manchas">
           <a href="disenos/tinta.html">
-            <img src="img/ejemplos/tinta.svg" alt="Imagen de ejemplo del modelo Tinta" width="960" height="600" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/tinta-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Tinta</h3>
-              <p class="meta">Referencia: 160 × 100 cm · Blanco y negro</p>
-            </div>
+              <p class="meta">160 × 100 cm · Blanco y negro</p>
+            </span>
           </a>
         </article>
-        <article class="tarjeta" data-tipo="damero">
+        <article class="pieza" data-tipo="damero">
           <a href="disenos/gambito-xl.html">
-            <img src="img/ejemplos/gambito-xl.svg" alt="Imagen de ejemplo del modelo Gambito XL" width="1110" height="540" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/gambito-xl-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Gambito XL</h3>
-              <p class="meta">Referencia: 185 × 90 cm · Damero</p>
-            </div>
+              <p class="meta">185 × 90 cm · Damero</p>
+            </span>
           </a>
         </article>
-        <article class="tarjeta" data-tipo="ondas">
+        <article class="pieza" data-tipo="ondas">
           <a href="disenos/acido.html">
-            <img src="img/ejemplos/acido.svg" alt="Imagen de ejemplo del modelo Ácido" width="900" height="600" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/acido-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Ácido</h3>
-              <p class="meta">Referencia: 150 × 100 cm · Rosa y azul intenso</p>
-            </div>
+              <p class="meta">150 × 100 cm · Rosa y azul intenso</p>
+            </span>
           </a>
         </article>
-        <article class="tarjeta" data-tipo="geometrico">
+        <article class="pieza" data-tipo="geometrico">
           <a href="disenos/marco.html">
-            <img src="img/ejemplos/marco.svg" alt="Imagen de ejemplo del modelo Marco" width="900" height="750" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/marco-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Marco</h3>
-              <p class="meta">Referencia: 120 × 100 cm · Negro y beige</p>
-            </div>
+              <p class="meta">120 × 100 cm · Negro y beige</p>
+            </span>
           </a>
         </article>
-        <article class="tarjeta" data-tipo="damero">
+        <article class="pieza" data-tipo="damero">
           <a href="disenos/chicle.html">
-            <img src="img/ejemplos/chicle.svg" alt="Imagen de ejemplo del modelo Chicle" width="1000" height="750" />
-            <div class="tarjeta-cuerpo">
+            <img src="img/ejemplos/chicle-muestra.svg" alt="" width="900" height="900" />
+            <span>
               <span class="estado">Por encargo</span>
               <h3>Chicle</h3>
-              <p class="meta">Referencia: 200 × 150 cm · Damero rosa con manchas</p>
-            </div>
+              <p class="meta">200 × 150 cm · Damero rosa con manchas</p>
+            </span>
           </a>
         </article>
       </div>
 
       <section class="bloque">
         <h2>Disponibles</h2>
-        <p class="vacio">Todavía no hay piezas marcadas como disponibles. Cuando haya una pieza confirmada, aparece acá. Mientras tanto, todo se ofrece por encargo.</p>
+        <p class="vacio">Todavía no hay piezas marcadas como disponibles. Todo se ofrece por encargo.</p>
       </section>
 
       <section class="bloque">
-        <h2>Pendientes de foto</h2>
-        <p class="vacio">Botánica (120 × 60 cm) se publica cuando estén confirmadas las fotos. Fuego / Groove todavía no tiene medida verificada, así que no hay ficha.</p>
+        <h2>Más adelante</h2>
+        <p class="vacio">Botánica se publica cuando estén las fotos. Fuego / Groove todavía no tiene medida verificada.</p>
       </section>
     </main>
 
     <footer class="pie">
       <div class="pie-inner">
-        <p>PisArte Alfombras · La Plata, Argentina</p>
+        <a class="pie-marca" href="index.html">
+          <img src="img/marca/logo-circulo.png" alt="" width="291" height="249" />
+          <span>PisArte Alfombras · La Plata</span>
+        </a>
         <p>
           <a href="https://www.instagram.com/pisarte.alfombras/" rel="noopener noreferrer" target="_blank">Instagram</a>
           ·
@@ -135,10 +134,9 @@
           ·
           <a href="preguntas.html">Preguntas y contacto</a>
         </p>
+        <p class="nota">Versión de revisión. Todavía no está publicada.</p>
       </div>
     </footer>
-
-    <a class="wa-fijo" data-wa href="https://wa.me/5492212233562?text=Hola%2C%20quiero%20pedir%20un%20presupuesto.%0AModelo%3A%20%28a%20definir%29%0AMedida%20deseada%3A%20%0AC%C3%B3digo%20postal%3A%20">WhatsApp</a>
     <script src="js/sitio.js"></script>
   </body>
 </html>
