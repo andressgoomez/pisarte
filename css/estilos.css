@@ -1,5 +1,5 @@
 :root {
-  --alto-cabecera: 92px;
+  --alto-cabecera: 100px;
   --fondo: #f4efe6;
   --superficie: #fbf8f3;
   --tinta: #1c2824;
@@ -94,39 +94,23 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 68px;
+  min-height: 80px;
+  padding: 8px 0;
 }
 
 .marca {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   text-decoration: none;
   color: var(--tinta);
   line-height: 1.05;
 }
 
-.marca-nombre {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.marca-sub {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--verde);
-  font-weight: 700;
-}
-
-.marca-nota {
-  margin-top: 4px;
-  font-size: 0.72rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--gris);
-  font-weight: 500;
+.marca img {
+  display: block;
+  height: 64px;
+  width: auto;
+  border-radius: 12px;
 }
 
 .menu-btn {
@@ -488,6 +472,36 @@ textarea {
   color: var(--verde);
 }
 
+.rulo {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px;
+  background: #f6d7b8;
+  border-radius: var(--radio);
+}
+
+.rulo img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 16px;
+}
+
+.rulo p {
+  margin: 0;
+  color: var(--tinta);
+  font-size: 0.95rem;
+}
+
+.rulo strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
 .wa-fijo {
   display: none;
 }
@@ -508,7 +522,11 @@ body:has([data-form-presupuesto]) .wa-fijo {
 
 @media (min-width: 980px) {
   :root {
-    --alto-cabecera: 84px;
+    --alto-cabecera: 104px;
+  }
+
+  .marca img {
+    height: 72px;
   }
 
   body {
