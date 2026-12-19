@@ -32,15 +32,16 @@
 
 :root {
   --alto-cabecera: 68px;
-  --verde: #073f39;
-  --verde-2: #0a3d37;
-  --crema: #f4efe6;
-  --crema-2: #fbf7f1;
-  --tinta: #1c2421;
-  --suave: #5c6560;
-  --linea: rgba(244, 239, 230, 0.18);
-  --linea-clara: #e4d9c8;
-  --durazno: #f3d2ae;
+  --verde: #073a35;
+  --verde-2: #052e2a;
+  --crema: #f6ead4;
+  --crema-2: #fff6e6;
+  --tinta: #14241f;
+  --suave: #2f4a42;
+  --linea: rgba(246, 234, 212, 0.28);
+  --linea-clara: #d7c09a;
+  --durazno: #fae6c0;
+  --borde: #c4a574;
   --max: 1120px;
   --toque: 48px;
 }
@@ -58,9 +59,7 @@ body {
   margin: 0;
   font-family: Outfit, "Segoe UI", sans-serif;
   color: var(--tinta);
-  background:
-    radial-gradient(1200px 480px at 10% -10%, rgba(243, 210, 174, 0.35), transparent 60%),
-    var(--crema);
+  background: var(--crema);
   line-height: 1.55;
   font-size: 1.02rem;
 }
@@ -241,14 +240,14 @@ p { margin: 0 0 16px; }
 .btn-secundario {
   background: transparent;
   color: var(--verde);
-  border-color: #cbbba6;
+  border-color: var(--borde);
 }
 
 .carrusel { margin-top: 18px; }
 
 .carrusel-marco {
-  border-block: 1px solid var(--linea-clara);
-  background: #efe6d8;
+  border-block: 1px solid var(--verde-2);
+  background: var(--verde);
   padding: 16px;
 }
 
@@ -343,7 +342,7 @@ p { margin: 0 0 16px; }
   min-height: 42px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid #cbbba6;
+  border: 1px solid var(--borde);
   background: transparent;
   color: var(--verde);
   font-weight: 700;
@@ -396,7 +395,7 @@ p { margin: 0 0 16px; }
 
 .modelo-muestra {
   display: block;
-  background: #e7dfd2;
+  background: #ead7b4;
   overflow: hidden;
 }
 
@@ -460,10 +459,20 @@ p { margin: 0 0 16px; }
 }
 
 .proceso {
-  background: #efe6d8;
+  background: var(--verde);
+  color: var(--crema);
   margin-top: 36px;
   padding-bottom: 28px;
 }
+
+.proceso .kicker,
+.proceso h2,
+.proceso h3,
+.proceso .bajada,
+.proceso .pasos p { color: var(--crema); }
+
+.proceso .bajada,
+.proceso .pasos p { color: #f3e2c0; }
 
 .proceso .contenido { position: relative; }
 
@@ -479,7 +488,7 @@ p { margin: 0 0 16px; }
 .pasos li {
   position: relative;
   padding: 20px 0 20px 52px;
-  border-top: 1px solid #d9cbb8;
+  border-top: 1px solid rgba(246, 234, 212, 0.28);
 }
 
 .pasos li::before {
@@ -490,7 +499,7 @@ p { margin: 0 0 16px; }
   top: 16px;
   font-family: Fraunces, Georgia, serif;
   font-size: 1.8rem;
-  color: var(--verde);
+  color: var(--durazno);
 }
 
 .pasos h3 { font-size: 1.35rem; margin-bottom: 6px; }
@@ -544,12 +553,14 @@ label { display: grid; gap: 6px; font-weight: 600; }
 
 input, select {
   min-height: var(--toque);
-  border: 1px solid #d3c6b4;
+  border: 1px solid var(--borde);
   border-radius: 14px;
   padding: 10px 12px;
   background: var(--crema-2);
   color: var(--tinta);
 }
+
+::placeholder { color: #3d564e; opacity: 1; }
 
 .destino {
   margin: 0;
@@ -592,11 +603,11 @@ input, select {
   margin-top: 48px;
   padding: 28px 0 32px;
   background: var(--verde);
-  color: #d9cbb6;
+  color: var(--durazno);
 }
 
 .pie a { color: var(--crema); }
-.pie .nota { color: #d9cbb6; }
+.pie .nota { color: var(--durazno); }
 
 .pie-marca {
   display: flex;
@@ -619,7 +630,7 @@ input, select {
   overflow: auto;
 }
 
-.ficha::backdrop { background: rgba(7, 63, 57, 0.55); }
+.ficha::backdrop { background: rgba(7, 58, 53, 0.62); }
 
 .ficha-cerrar-form {
   position: sticky;
@@ -628,13 +639,13 @@ input, select {
   display: flex;
   justify-content: flex-end;
   padding: 10px 10px 0;
-  background: linear-gradient(var(--crema), rgba(244, 239, 230, 0));
+  background: linear-gradient(var(--crema), rgba(246, 234, 212, 0));
 }
 
 .ficha-cerrar {
   min-height: 42px;
   padding: 0 14px;
-  border: 1px solid #cbbba6;
+  border: 1px solid var(--borde);
   border-radius: 999px;
   background: var(--crema-2);
   color: var(--verde);
@@ -650,7 +661,7 @@ input, select {
   width: 100%;
   height: 168px;
   object-fit: cover;
-  background: #e7dfd2;
+  background: #ead7b4;
 }
 
 .ficha-muestra figcaption {
@@ -685,7 +696,7 @@ input, select {
 .plazo {
   margin: 0;
   padding: 10px 12px;
-  background: #efe6d8;
+  background: #f0ddb8;
   color: var(--tinta);
   font-size: 0.95rem;
 }
