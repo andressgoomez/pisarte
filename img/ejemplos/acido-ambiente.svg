@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Imagen de ejemplo en ambiente del modelo acido">
+  <title>Imagen de ejemplo en ambiente del modelo acido</title>
+  <rect width="1200" height="900" fill="#efeae2"/>
+  
+  <rect x="0" y="72" width="1200" height="500" fill="#e7e1d6"/>
+  <rect x="0" y="572" width="1200" height="272" fill="#d8cfc0"/>
+  <rect x="90" y="150" width="200" height="260" fill="#cfd8d2"/>
+  <rect x="280" y="500" width="640" height="200" rx="8" fill="#8aa394"/>
+  <rect x="310" y="525" width="200" height="150" fill="#c5d4cb"/>
+  <text x="600" y="400" text-anchor="middle" fill="#5c6561" font-family="Georgia, serif" font-size="24">Ambiente de ejemplo · acido</text>
+
+  
+  <rect x="0" y="0" width="100%" height="72" fill="#2f4a3c"/>
+  <text x="50%" y="46" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="28" font-weight="700">IMAGEN DE EJEMPLO</text>
+
+  <rect x="0" y="844" width="1200" height="56" fill="#2f4a3c"/>
+  <text x="600.0" y="878" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="18">No es una alfombra de PisArte ni de un cliente</text>
+</svg>
