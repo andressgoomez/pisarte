@@ -9,7 +9,88 @@
       "fotos": [
         "img/ejemplos/tendencia-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     },
     {
       "id": "tinta",
@@ -20,7 +101,88 @@
       "fotos": [
         "img/ejemplos/tinta-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     },
     {
       "id": "gambito-xl",
@@ -31,7 +193,88 @@
       "fotos": [
         "img/ejemplos/gambito-xl-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     },
     {
       "id": "acido",
@@ -42,7 +285,88 @@
       "fotos": [
         "img/ejemplos/acido-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     },
     {
       "id": "marco",
@@ -53,7 +377,88 @@
       "fotos": [
         "img/ejemplos/marco-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     },
     {
       "id": "chicle",
@@ -64,7 +469,88 @@
       "fotos": [
         "img/ejemplos/chicle-taller.png"
       ],
-      "medidas": []
+      "medidas": [
+        {
+          "etiqueta": "60 × 40 cm",
+          "precio": 130000
+        },
+        {
+          "etiqueta": "50 × 70 cm",
+          "precio": 155000
+        },
+        {
+          "etiqueta": "90 × 60 cm",
+          "precio": 195000
+        },
+        {
+          "etiqueta": "120 × 60 cm",
+          "precio": 225000
+        },
+        {
+          "etiqueta": "120 × 80 cm",
+          "precio": 260000
+        },
+        {
+          "etiqueta": "100 × 100 cm",
+          "precio": 265000
+        },
+        {
+          "etiqueta": "120 × 100 cm"
+        },
+        {
+          "etiqueta": "150 × 100 cm",
+          "precio": 325000
+        },
+        {
+          "etiqueta": "160 × 100 cm"
+        },
+        {
+          "etiqueta": "180 × 120 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "150 × 150 cm",
+          "precio": 425000
+        },
+        {
+          "etiqueta": "185 × 90 cm"
+        },
+        {
+          "etiqueta": "200 × 130 cm",
+          "precio": 470000
+        },
+        {
+          "etiqueta": "200 × 150 cm"
+        },
+        {
+          "etiqueta": "220 × 145 cm",
+          "precio": 570000
+        },
+        {
+          "etiqueta": "200 × 180 cm",
+          "precio": 645000
+        },
+        {
+          "etiqueta": "240 × 160 cm",
+          "precio": 690000
+        },
+        {
+          "etiqueta": "200 × 200 cm",
+          "precio": 720000
+        },
+        {
+          "etiqueta": "250 × 200 cm",
+          "precio": 900000
+        },
+        {
+          "etiqueta": "280 × 200 cm",
+          "precio": 999999
+        },
+        {
+          "etiqueta": "300 × 200 cm",
+          "precio": 1030000
+        }
+      ]
     }
   ]
 }

@@ -926,7 +926,7 @@ select:focus {
 
   .ficha .plazo { padding: 8px 10px; font-size: 0.88rem; }
 
-  .ficha .formulario label:has(input[name="codigoPostal"]) { margin-top: 58px; }
+  .ficha .formulario label:has(input[name="codigoPostal"]) { margin-top: 82px; }
 
   .ficha-pie .precio-pie { display: none; }
 }

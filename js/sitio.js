@@ -18,6 +18,10 @@ const MEDIDAS = [
   { etiqueta: "220 × 145 cm", ancho: 220, alto: 145 },
   { etiqueta: "200 × 180 cm", ancho: 200, alto: 180 },
   { etiqueta: "240 × 160 cm", ancho: 240, alto: 160 },
+  { etiqueta: "200 × 200 cm", ancho: 200, alto: 200 },
+  { etiqueta: "250 × 200 cm", ancho: 250, alto: 200 },
+  { etiqueta: "280 × 200 cm", ancho: 280, alto: 200 },
+  { etiqueta: "300 × 200 cm", ancho: 300, alto: 200 },
 ];
 
 let MODELOS = {};
@@ -75,7 +79,7 @@ function textoPrecio(modelo, etiqueta) {
   if (!etiqueta) return "Elegí una medida para ver el precio estimativo.";
   const precio = precioDeMedida(modelo, etiqueta);
   if (!precio) return "Precio estimativo: a consulta. Lo confirmamos por WhatsApp.";
-  return `Precio estimativo: ${formatearPrecio(precio)}. Puede actualizarse; lo confirmamos por WhatsApp.`;
+  return `Precio estimativo por transferencia: ${formatearPrecio(precio)}. Lo confirmamos por WhatsApp.`;
 }
 
 function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = "", fecha = "", precio = "", plazo = "" } = {}) {
@@ -83,7 +87,7 @@ function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = 
     "Hola, quiero reservar por WhatsApp.",
     `Modelo: ${modelo || "(a definir)"}`,
     `Tamaño: ${medida || ""}`,
-    `Precio estimativo: ${precio || "a consulta"}`,
+    `Precio estimativo por transferencia: ${precio || "a consulta"}`,
   ];
   if (plazo) lineas.push(`Plazo: ${plazo}`);
   if (codigoPostal) lineas.push(`Código postal: ${codigoPostal}`);

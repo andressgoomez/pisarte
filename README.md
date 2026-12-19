@@ -31,7 +31,7 @@ El envío por Correo Argentino no se cotiza en esta versión. La API de MiCorreo
 
 ## Qué no incluye
 
-- Precios inventados. Solo se muestra el precio de venta que se cargue en administración, como estimativo. Si no hay precio, la ficha queda a consulta.
+- Precios inventados. Solo se muestra el precio de venta por transferencia que se cargue en administración, como estimativo. Si no hay precio, la ficha queda a consulta. Las cuotas no son el precio principal.
 - Carrito, cuentas ni cobro en la web.
 - Cursos.
 - Fotos reales de alfombras ni piezas marcadas como disponibles.

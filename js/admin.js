@@ -61,7 +61,7 @@ function filaMedida(medida = {}) {
   fila.className = "admin-medida";
   fila.innerHTML = `
     <input type="text" data-etiqueta placeholder="Ej: 120 × 100 cm" />
-    <input type="number" data-precio min="1" step="1" placeholder="Precio de venta, si ya está" />
+    <input type="number" data-precio min="1" step="1" placeholder="Precio por transferencia, si ya está" />
     <select data-plazo>
       <option value="">Plazo, si ya está</option>
       <option value="10">10 días</option>
