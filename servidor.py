@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 RAIZ = Path(__file__).resolve().parent
+PUBLICO = RAIZ / "public"
 CATALOGO = RAIZ / "data" / "catalogo.json"
 SECRETO = RAIZ / "data" / "admin-secreto.json"
 CLAVE_DESARROLLO = RAIZ / "data" / "admin-desarrollo.txt"
@@ -153,7 +154,7 @@ def limpiar_catalogo(datos):
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(RAIZ), **kwargs)
+        super().__init__(*args, directory=str(PUBLICO), **kwargs)
 
     def log_message(self, formato, *args):
         print(f"{self.address_string()} {formato % args}", flush=True)

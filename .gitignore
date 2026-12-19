@@ -4,3 +4,7 @@ __pycache__/
 data/admin-secreto.json
 data/admin-desarrollo.txt
 img/cargadas/
+public/img/cargadas/
+node_modules/
+.next/
+.pglite/

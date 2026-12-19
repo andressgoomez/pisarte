@@ -31,12 +31,22 @@ function pintarLista() {
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "admin-item";
-    boton.innerHTML = `<img src="${alfombra.fotos[0]}" alt="" /><span><strong></strong><span></span></span><span class="btn btn-secundario">Editar</span>`;
-    boton.querySelector("strong").textContent = alfombra.nombre;
+    const imagen = document.createElement("img");
+    imagen.src = alfombra.fotos[0] || "";
+    imagen.alt = "";
+    const textos = document.createElement("span");
+    const nombre = document.createElement("strong");
+    nombre.textContent = alfombra.nombre;
+    const detalle = document.createElement("span");
     const conPrecio = (alfombra.medidas || []).filter((medida) => medida.precio).length;
-    boton.querySelector("span span").textContent = conPrecio
+    detalle.textContent = conPrecio
       ? `${conPrecio} medida${conPrecio === 1 ? "" : "s"} con precio de venta`
       : "Sin precio cargado: la ficha queda a consulta";
+    textos.append(nombre, detalle);
+    const editar = document.createElement("span");
+    editar.className = "btn btn-secundario";
+    editar.textContent = "Editar";
+    boton.append(imagen, textos, editar);
     boton.addEventListener("click", () => abrirFormulario(alfombra));
     lista.appendChild(boton);
   });
@@ -46,12 +56,17 @@ function pintarFotos() {
   cajaFotos.innerHTML = "";
   fotos.forEach((ruta, indice) => {
     const figura = document.createElement("figure");
-    figura.innerHTML = `<img alt="" /><button type="button">Quitar</button>`;
-    figura.querySelector("img").src = ruta;
-    figura.querySelector("button").addEventListener("click", () => {
+    const imagen = document.createElement("img");
+    imagen.src = ruta;
+    imagen.alt = "";
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.textContent = "Quitar";
+    quitar.addEventListener("click", () => {
       fotos.splice(indice, 1);
       pintarFotos();
     });
+    figura.append(imagen, quitar);
     cajaFotos.appendChild(figura);
   });
 }
@@ -107,29 +122,6 @@ async function cargarCatalogo() {
   catalogo = await pedir("/api/catalogo");
   pintarLista();
 }
-
-document.querySelector("[data-form-login]").addEventListener("submit", async (evento) => {
-  evento.preventDefault();
-  const form = evento.currentTarget;
-  try {
-    await pedir("/api/admin/entrar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ clave: form.clave.value }),
-    });
-    form.reset();
-    aviso(form.querySelector("[data-aviso-login]"), "");
-    mostrarPanel(true);
-    await cargarCatalogo();
-  } catch (error) {
-    aviso(form.querySelector("[data-aviso-login]"), error.message);
-  }
-});
-
-document.querySelector("[data-salir]").addEventListener("click", async () => {
-  await pedir("/api/admin/salir", { method: "POST" });
-  mostrarPanel(false);
-});
 
 document.querySelector("[data-nueva]").addEventListener("click", () => abrirFormulario(null));
 document.querySelector("[data-medida]").addEventListener("click", () => filaMedida());
@@ -196,11 +188,14 @@ formAlfombra.addEventListener("submit", async (evento) => {
 });
 
 pedir("/api/admin/sesion").then(async (sesion) => {
-  document.querySelector("[data-desarrollo]").hidden = !sesion.desarrollo;
   if (sesion.ok) {
     mostrarPanel(true);
     await cargarCatalogo();
+    return;
   }
+  mostrarPanel(false);
+  aviso(document.querySelector("[data-aviso-login]"), "La administración se abre con el ingreso de Grok Build.");
 }).catch(() => {
-  aviso(document.querySelector("[data-aviso-login]"), "La administración necesita el servidor de PisArte, no solo la página abierta como archivo.");
+  mostrarPanel(false);
+  aviso(document.querySelector("[data-aviso-login]"), "La administración necesita el servidor de PisArte.");
 });

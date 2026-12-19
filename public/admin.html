@@ -25,23 +25,14 @@
       <h1>Cargar alfombras</h1>
       <p class="bajada">Acá cargás fotos, nombre, medidas, precio de venta, plazo y bulto. No se cargan costos del taller.</p>
 
-      <section class="admin-caja" data-login>
-        <h2>Entrar</h2>
-        <p data-desarrollo hidden>En esta computadora de desarrollo, la clave está en <code>data/admin-desarrollo.txt</code>. No la compartas.</p>
-        <form class="formulario" data-form-login>
-          <label>
-            Clave
-            <input name="clave" type="password" autocomplete="current-password" required />
-          </label>
-          <p class="aviso" data-aviso-login hidden></p>
-          <button class="btn btn-principal" type="submit">Entrar</button>
-        </form>
+      <section class="admin-caja" data-login hidden>
+        <h2>Administración</h2>
+        <p class="aviso" data-aviso-login>La administración se abre con el ingreso de Grok Build. No hay una clave aparte.</p>
       </section>
 
       <section class="admin-caja" data-panel hidden>
         <div class="admin-barra">
           <h2>Alfombras</h2>
-          <button class="btn btn-secundario" type="button" data-salir>Salir</button>
         </div>
         <p class="nota">El precio de venta es el estimativo por transferencia. Si una medida no tiene precio, la ficha sigue a consulta.</p>
         <div class="admin-lista" data-lista></div>
