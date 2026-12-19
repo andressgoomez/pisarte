@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Imagen de ejemplo en ambiente del modelo tinta">
-  <title>Imagen de ejemplo en ambiente del modelo tinta</title>
-  <rect width="1200" height="900" fill="#efeae2"/>
-  
-  <rect x="0" y="72" width="1200" height="500" fill="#e7e1d6"/>
-  <rect x="0" y="572" width="1200" height="272" fill="#d8cfc0"/>
-  <rect x="90" y="150" width="200" height="260" fill="#cfd8d2"/>
-  <rect x="280" y="500" width="640" height="200" rx="8" fill="#8aa394"/>
-  <rect x="310" y="525" width="200" height="150" fill="#c5d4cb"/>
-  <text x="600" y="400" text-anchor="middle" fill="#5c6561" font-family="Georgia, serif" font-size="24">Ambiente de ejemplo · tinta</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Imagen de ejemplo en ambiente del modelo Tinta">
+  <title>Imagen de ejemplo en ambiente del modelo Tinta</title>
+  <rect width="1200" height="900" fill="#efe8dc"/>
+  <rect x="0" y="64" width="1200" height="784" fill="#f4efe6"/><line x1="0" y1="64" x2="1200" y2="64" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="134" x2="1200" y2="134" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="204" x2="1200" y2="204" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="274" x2="1200" y2="274" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="344" x2="1200" y2="344" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="414" x2="1200" y2="414" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="484" x2="1200" y2="484" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="554" x2="1200" y2="554" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="624" x2="1200" y2="624" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="694" x2="1200" y2="694" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="764" x2="1200" y2="764" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="834" x2="1200" y2="834" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="64" x2="0" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="90" y1="64" x2="90" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="180" y1="64" x2="180" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="270" y1="64" x2="270" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="360" y1="64" x2="360" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="450" y1="64" x2="450" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="540" y1="64" x2="540" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="630" y1="64" x2="630" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="720" y1="64" x2="720" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="810" y1="64" x2="810" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="900" y1="64" x2="900" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="990" y1="64" x2="990" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="1080" y1="64" x2="1080" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="1170" y1="64" x2="1170" y2="848" stroke="#e2d8c8" stroke-width="2"/>
+  <rect x="0" y="64" width="1200" height="230" fill="#f7f4ee"/>
+  <rect x="80" y="120" width="220" height="130" fill="#d5ddd8"/>
+  <rect x="860" y="300" width="240" height="90" fill="#cfc6b8"/>
+  <ellipse cx="620" cy="640" rx="300" ry="70" fill="#e4dccf"/>
+  <g transform="translate(150 40) scale(0.92)">
 
-  
-  <rect x="0" y="0" width="100%" height="72" fill="#2f4a3c"/>
-  <text x="50%" y="46" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="28" font-weight="700">IMAGEN DE EJEMPLO</text>
+  <rect x="170" y="210" width="560" height="430" rx="18" fill="#f7f4ee"/>
+  <ellipse cx="340" cy="380" rx="120" ry="80" fill="#1c2824"/>
+  <ellipse cx="540" cy="460" rx="100" ry="70" fill="#5c6560"/>
+  <ellipse cx="470" cy="340" rx="70" ry="50" fill="#2f3834"/>
+  <ellipse cx="300" cy="500" rx="60" ry="40" fill="#8a918d"/>
 
-  <rect x="0" y="844" width="1200" height="56" fill="#2f4a3c"/>
-  <text x="600.0" y="878" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="18">No es una alfombra de PisArte ni de un cliente</text>
+  </g>
+  <text x="600" y="400" text-anchor="middle" fill="#5c6560" font-family="Inter, Arial, sans-serif" font-size="24">Ambiente de ejemplo · Tinta</text>
+  <rect x="0" y="0" width="1200" height="64" fill="#14352c"/>
+  <text x="600.0" y="42" text-anchor="middle" fill="#f3ead7" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">IMAGEN DE EJEMPLO</text>
+  <rect x="0" y="848" width="1200" height="52" fill="#14352c"/>
+  <text x="600.0" y="880" text-anchor="middle" fill="#f3ead7" font-family="Inter, Arial, sans-serif" font-size="16">No es una alfombra de PisArte ni de un cliente</text>
 </svg>

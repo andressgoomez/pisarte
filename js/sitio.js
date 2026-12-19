@@ -35,6 +35,18 @@ function armarMenu() {
     const abierto = nav.classList.toggle("abierto");
     btn.setAttribute("aria-expanded", String(abierto));
   });
+  nav.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      nav.classList.remove("abierto");
+      btn.setAttribute("aria-expanded", "false");
+    });
+  });
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+      nav.classList.remove("abierto");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
 }
 
 function armarFiltros() {

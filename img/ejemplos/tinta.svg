@@ -1,18 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Imagen de ejemplo del modelo Tinta">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-label="Imagen de ejemplo del modelo Tinta">
   <title>Imagen de ejemplo del modelo Tinta</title>
-  <rect width="960" height="600" fill="#efeae2"/>
-  
-  <rect x="80" y="130" width="800" height="360" rx="10" fill="#f4f1ea"/>
-  <ellipse cx="280" cy="280" rx="140" ry="90" fill="#2c3330"/>
-  <ellipse cx="520" cy="340" rx="110" ry="70" fill="#5c6561"/>
-  <ellipse cx="700" cy="250" rx="90" ry="80" fill="#1c1f1e"/>
-  <ellipse cx="400" cy="360" rx="70" ry="40" fill="#8a918d"/>
-  <text x="480" y="540" text-anchor="middle" fill="#5c6561" font-family="Georgia, serif" font-size="22">Tinta · ilustración de ejemplo</text>
-
-  
-  <rect x="0" y="0" width="100%" height="72" fill="#2f4a3c"/>
-  <text x="50%" y="46" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="28" font-weight="700">IMAGEN DE EJEMPLO</text>
-
-  <rect x="0" y="544" width="960" height="56" fill="#2f4a3c"/>
-  <text x="480.0" y="578" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="18">No es una alfombra de PisArte ni de un cliente</text>
+  <rect width="900" height="900" fill="#efe8dc"/>
+  <rect x="0" y="64" width="900" height="784" fill="#f4efe6"/><line x1="0" y1="64" x2="900" y2="64" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="134" x2="900" y2="134" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="204" x2="900" y2="204" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="274" x2="900" y2="274" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="344" x2="900" y2="344" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="414" x2="900" y2="414" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="484" x2="900" y2="484" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="554" x2="900" y2="554" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="624" x2="900" y2="624" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="694" x2="900" y2="694" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="764" x2="900" y2="764" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="834" x2="900" y2="834" stroke="#e2d8c8" stroke-width="2"/><line x1="0" y1="64" x2="0" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="90" y1="64" x2="90" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="180" y1="64" x2="180" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="270" y1="64" x2="270" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="360" y1="64" x2="360" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="450" y1="64" x2="450" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="540" y1="64" x2="540" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="630" y1="64" x2="630" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="720" y1="64" x2="720" y2="848" stroke="#e2d8c8" stroke-width="2"/><line x1="810" y1="64" x2="810" y2="848" stroke="#e2d8c8" stroke-width="2"/>
+  <rect x="170" y="210" width="560" height="430" rx="18" fill="#f7f4ee"/>
+  <ellipse cx="340" cy="380" rx="120" ry="80" fill="#1c2824"/>
+  <ellipse cx="540" cy="460" rx="100" ry="70" fill="#5c6560"/>
+  <ellipse cx="470" cy="340" rx="70" ry="50" fill="#2f3834"/>
+  <ellipse cx="300" cy="500" rx="60" ry="40" fill="#8a918d"/>
+<text x="450" y="800" text-anchor="middle" fill="#5c6560" font-family="Inter, Arial, sans-serif" font-size="22">Tinta · ilustración de ejemplo</text>
+  <rect x="0" y="0" width="900" height="64" fill="#14352c"/>
+  <text x="450.0" y="42" text-anchor="middle" fill="#f3ead7" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">IMAGEN DE EJEMPLO</text>
+  <rect x="0" y="848" width="900" height="52" fill="#14352c"/>
+  <text x="450.0" y="880" text-anchor="middle" fill="#f3ead7" font-family="Inter, Arial, sans-serif" font-size="16">No es una alfombra de PisArte ni de un cliente</text>
 </svg>
