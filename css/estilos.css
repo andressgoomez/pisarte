@@ -462,7 +462,8 @@ p { margin: 0 0 16px; }
   background: var(--verde);
   color: var(--crema);
   margin-top: 36px;
-  padding-bottom: 28px;
+  padding-bottom: 40px;
+  overflow: hidden;
 }
 
 .proceso .kicker,
@@ -487,18 +488,23 @@ p { margin: 0 0 16px; }
 
 .pasos li {
   position: relative;
-  padding: 20px 0 20px 52px;
-  border-top: 1px solid rgba(246, 234, 212, 0.28);
+  padding: 18px 16px 18px 64px;
+  border: 1px solid rgba(246, 234, 212, 0.22);
+  background: rgba(5, 46, 42, 0.35);
 }
+
+.pasos li + li { margin-top: 10px; }
 
 .pasos li::before {
   counter-increment: paso;
   content: counter(paso);
   position: absolute;
-  left: 0;
+  left: 16px;
   top: 16px;
+  width: 36px;
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.8rem;
+  font-size: 1.7rem;
+  line-height: 1;
   color: var(--durazno);
 }
 
@@ -506,17 +512,20 @@ p { margin: 0 0 16px; }
 .pasos p { margin: 0; color: var(--suave); }
 
 .proceso-rulo {
-  width: min(180px, 46vw);
-  margin: 18px 0 0 auto;
-  filter: drop-shadow(0 14px 18px rgba(3, 44, 40, 0.14));
+  display: block;
+  width: min(168px, 42vw);
+  margin: 22px 0 0 auto;
+  filter: drop-shadow(0 14px 18px rgba(3, 44, 40, 0.28));
 }
+
+.faq { padding-bottom: 28px; }
 
 .faq details {
-  border-top: 1px solid var(--linea-clara);
-  padding: 4px 0;
+  margin-top: 10px;
+  padding: 2px 16px;
+  border: 1px solid var(--linea-clara);
+  background: var(--crema-2);
 }
-
-.faq details:last-of-type { border-bottom: 1px solid var(--linea-clara); }
 
 .faq summary {
   min-height: var(--toque);
@@ -533,6 +542,7 @@ p { margin: 0 0 16px; }
 
 .faq summary::after {
   content: "+";
+  flex: none;
   font-family: Fraunces, Georgia, serif;
   font-size: 1.4rem;
   color: var(--verde);
@@ -540,7 +550,29 @@ p { margin: 0 0 16px; }
 
 .faq details[open] summary::after { content: "–"; }
 
-.faq details p { color: var(--suave); }
+.faq details p {
+  margin: 0 0 14px;
+  color: var(--suave);
+}
+
+.contacto { padding-bottom: 36px; }
+
+.contacto-lado {
+  margin-top: 22px;
+  padding: 22px 20px;
+  border: 1px solid var(--linea-clara);
+  background: var(--crema-2);
+}
+
+.contacto-lado h3 { margin-bottom: 10px; }
+
+.contacto-lado ul {
+  margin: 0 0 18px;
+  padding-left: 1.1rem;
+  color: var(--suave);
+}
+
+.contacto-lado li + li { margin-top: 6px; }
 
 .formulario {
   display: grid;
@@ -745,11 +777,11 @@ input, select {
   }
 
   .ficha-muestra img {
-    width: 100%;
+    width: auto;
     max-width: 100%;
     height: auto;
-    max-height: none;
-    margin-inline: 0;
+    max-height: 204px;
+    margin-inline: auto;
     object-fit: contain;
     object-position: center;
   }
@@ -759,6 +791,13 @@ input, select {
   }
 
   .ficha-datos { grid-template-columns: 1fr; }
+
+  .ficha-scroll {
+    padding-bottom: 28px;
+    scroll-padding-bottom: 28px;
+  }
+
+  .ficha-cuerpo { padding-bottom: 24px; }
 }
 
 @media (max-width: 759px) {
@@ -839,15 +878,44 @@ input, select {
   .lamina { grid-template-rows: 132px auto; }
   .lamina img { height: 132px; }
 
-  .proceso-rulo {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 168px;
-    margin: 0;
+  .proceso .contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    column-gap: 28px;
+    align-items: end;
   }
 
-  .pasos { padding-right: 180px; }
+  .proceso .kicker,
+  .proceso h2,
+  .proceso .bajada,
+  .proceso .pasos { grid-column: 1; }
+
+  .proceso-rulo {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: 180px;
+    margin: 0;
+    align-self: end;
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .pasos li + li { margin-top: 0; }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  .contacto-lado { margin-top: 42px; }
+
+  .contacto .formulario { max-width: none; }
 
   .ficha-scroll {
     display: grid;
