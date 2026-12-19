@@ -16,7 +16,7 @@ Después abrí `http://127.0.0.1:4173`.
 
 Andrés carga alfombras en `http://127.0.0.1:4173/admin.html`.
 
-Si todavía no hay clave, el servidor crea una de desarrollo y la deja en `data/admin-desarrollo.txt`. Ese archivo no se sube al repositorio. La administración pide esa clave. Sin precio cargado, la ficha sigue a consulta. Cada medida puede tener plazo de 10, 15, 20 o 25 días, peso y medidas del bulto. Sin plazo cargado, la ficha no inventa un número.
+Si todavía no hay clave, el servidor crea una de desarrollo y la deja en `data/admin-desarrollo.txt`. Ese archivo no se sube al repositorio. La administración pide esa clave. Sin precio cargado, la ficha sigue a consulta. Cada medida puede tener plazo de 10, 15, 20 o 25 días, peso y medidas del bulto. El plazo es aproximado y sigue el lado más largo: 10 días hasta 1 m, 15 hasta 1,50 m, 20 hasta 2 m y 25 hasta 3 × 2 m.
 
 El envío por Correo Argentino no se cotiza en esta versión. La API de MiCorreo pide usuario, contraseña y el identificador de cliente, y la de PAQ.AR pide el código de acuerdo y la API key. Esas credenciales no están. El código postal queda en la ficha y el envío se confirma por WhatsApp.
 

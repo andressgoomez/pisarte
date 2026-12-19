@@ -35,16 +35,37 @@ function medidaCargada(modelo, etiqueta) {
   return (modelo?.medidas || []).find((item) => item.etiqueta === etiqueta) || null;
 }
 
+function ladosDeMedida(etiqueta) {
+  const hallazgo = String(etiqueta || "").match(/(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+  if (!hallazgo) return null;
+  return [Number(hallazgo[1].replace(",", ".")), Number(hallazgo[2].replace(",", "."))];
+}
+
+function medidaEntra(etiqueta) {
+  const lados = ladosDeMedida(etiqueta);
+  if (!lados) return false;
+  return Math.max(lados[0], lados[1]) <= 300 && Math.min(lados[0], lados[1]) <= 200;
+}
+
+function plazoPorLado(etiqueta) {
+  if (!medidaEntra(etiqueta)) return null;
+  const largo = Math.max(...ladosDeMedida(etiqueta));
+  if (largo <= 100) return 10;
+  if (largo <= 150) return 15;
+  if (largo <= 200) return 20;
+  return 25;
+}
+
 function plazoDeMedida(modelo, etiqueta) {
-  if (!etiqueta) return "Elegí una medida para ver el plazo de producción.";
-  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias;
-  if (!plazo) return "El plazo de esta medida se confirma por WhatsApp.";
-  return `Tiempo de producción: ${plazo} días, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
+  if (!etiqueta) return "Elegí una medida para ver el plazo aproximado.";
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias || plazoPorLado(etiqueta);
+  if (!plazo) return "El plazo aproximado de esta medida se confirma por WhatsApp.";
+  return `Plazo aproximado: ${plazo} días, desde el inicio de elaboración. No incluye la espera hasta el turno ni el correo.`;
 }
 
 function textoPlazoWhatsApp(modelo, etiqueta) {
-  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias;
-  return plazo ? `${plazo} días` : "se confirma por WhatsApp";
+  const plazo = medidaCargada(modelo, etiqueta)?.plazoDias || plazoPorLado(etiqueta);
+  return plazo ? `aproximado, ${plazo} días` : "aproximado, se confirma por WhatsApp";
 }
 
 function codigoPostalValido(valor) {
@@ -89,7 +110,7 @@ function textoWhatsApp({ modelo = "", medida = "", codigoPostal = "", destino = 
     `Tamaño: ${medida || ""}`,
     `Precio estimativo por transferencia: ${precio || "a consulta"}`,
   ];
-  if (plazo) lineas.push(`Plazo: ${plazo}`);
+  if (plazo) lineas.push(`Plazo ${plazo}`);
   if (codigoPostal) lineas.push(`Código postal: ${codigoPostal}`);
   lineas.push("Envío: se confirma por WhatsApp");
   if (destino) lineas.push(`Para: ${destino}`);
@@ -159,7 +180,7 @@ function datosDeFormulario(form) {
     destino: String(datos.get("destino") || "").trim(),
     fecha: String(datos.get("fecha") || "").trim(),
     precio: String(datos.get("precio") || "").trim(),
-    plazo: String(datos.get("plazo") || "").trim(),
+    plazo: String(datos.get("plazo") || "").trim() || textoPlazoWhatsApp(null, String(datos.get("medida") || "").trim()),
   };
 }
 
@@ -193,10 +214,10 @@ function armarFormulario(form, alEnviar) {
 }
 
 function medidasDeModelo(modelo) {
-  if (modelo?.medidas?.length) {
-    return modelo.medidas.map((medida) => medida.etiqueta);
-  }
-  return MEDIDAS.map((medida) => medida.etiqueta);
+  const etiquetas = modelo?.medidas?.length
+    ? modelo.medidas.map((medida) => medida.etiqueta)
+    : MEDIDAS.map((medida) => medida.etiqueta);
+  return etiquetas.filter((etiqueta) => medidaEntra(etiqueta));
 }
 
 function llenarMedidas(select, preferida, modelo) {
