@@ -347,17 +347,21 @@ function armarFicha() {
     form.querySelector('input[name="codigoPostal"]').value = "";
     sincronizarFecha(form);
     mostrarAviso(form, "");
+    const scrollY = window.scrollY;
     if (typeof dialogo.showModal === "function") dialogo.showModal();
     else dialogo.setAttribute("open", "");
     document.body.classList.add("ficha-abierta");
     dialogo.scrollTop = 0;
-    dialogo.querySelector(".ficha-cerrar").focus();
+    dialogo.querySelector(".ficha-cerrar").focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
   }
 
   function cerrar() {
+    const scrollY = window.scrollY;
     if (dialogo.open) dialogo.close();
     document.body.classList.remove("ficha-abierta");
-    if (abridor) abridor.focus();
+    if (abridor) abridor.focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
   }
 
   select.addEventListener("change", actualizarPlazo);
@@ -410,8 +414,8 @@ function armarCarrusel() {
   let huboArrastre = false;
 
   function visibles() {
-    if (window.innerWidth < 760) return 2;
-    if (window.innerWidth < 1100) return 4;
+    if (window.innerWidth < 760) return 3;
+    if (window.innerWidth < 1100) return 5;
     return 6;
   }
 

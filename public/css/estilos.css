@@ -328,18 +328,20 @@ p { margin: 0 0 16px; }
 
 .lamina-datos {
   display: grid;
-  gap: 2px;
-  padding: 8px 10px 10px;
+  gap: 1px;
+  padding: 6px 8px 8px;
 }
 
 .lamina-datos strong {
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 0.98rem;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
-.lamina-datos span:last-child { color: var(--suave); font-size: 0.78rem; }
+.lamina-datos span:last-child { color: var(--suave); font-size: 0.7rem; }
+
+.lamina .ejemplo { display: none; }
 
 .ejemplo {
   color: var(--verde);
@@ -404,9 +406,9 @@ p { margin: 0 0 16px; }
 
 .modelos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 22px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .modelo {
@@ -441,18 +443,21 @@ p { margin: 0 0 16px; }
 .modelo-datos {
   display: grid;
   align-content: center;
-  gap: 3px;
-  padding: 10px 10px 12px;
+  gap: 2px;
+  padding: 6px 7px 8px;
 }
 
 .modelo-datos strong {
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   letter-spacing: -0.03em;
   line-height: 0.95;
 }
 
-.modelo .meta { font-size: 0.78rem; }
+.modelo .meta { font-size: 0.68rem; }
+
+.modelo .estado,
+.modelo .ejemplo { display: none; }
 
 .meta { color: var(--suave); }
 
@@ -754,12 +759,12 @@ select:focus {
   background: var(--crema);
   color: var(--tinta);
   overflow: hidden;
-  position: relative;
 }
 
 .ficha[open] {
   display: flex;
   flex-direction: column;
+  position: fixed;
 }
 
 .ficha-scroll {
@@ -975,12 +980,12 @@ select:focus {
   .inicio .bajada { margin-bottom: 0; }
   .acciones { margin-top: 14px; }
   .lamina { grid-template-rows: auto auto; }
-  .lamina-datos { padding: 8px 8px 10px; }
-  .lamina-datos strong { font-size: 1.05rem; }
+  .lamina-datos { padding: 6px 6px 7px; }
+  .lamina-datos strong { font-size: 0.9rem; }
 }
 
 @media (min-width: 760px) {
-  .modelos { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .modelos { grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .carrusel-marco { padding-inline: 32px; }
   .lamina { grid-template-rows: auto auto; }
 }
