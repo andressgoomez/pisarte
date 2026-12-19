@@ -206,7 +206,12 @@ p { margin: 0 0 16px; }
 
 .inicio-copy { padding-bottom: 4px; }
 
-.inicio-rulo { display: none; }
+.inicio-rulo {
+  display: block;
+  width: 112px;
+  margin: 10px 0 0 auto;
+  filter: drop-shadow(0 10px 14px rgba(3, 44, 40, 0.14));
+}
 
 .acciones {
   display: flex;
@@ -242,40 +247,25 @@ p { margin: 0 0 16px; }
 .carrusel { margin-top: 18px; }
 
 .carrusel-marco {
-  overflow: hidden;
   border-block: 1px solid var(--linea-clara);
   background: #efe6d8;
+  padding: 16px;
 }
+
+.carrusel-ventana { overflow: hidden; }
 
 .carrusel-pista {
   display: flex;
   width: max-content;
-  padding: 16px 0 18px;
+  transition: transform 0.45s ease;
 }
+
+.carrusel.sin-transicion .carrusel-pista { transition: none; }
 
 .carrusel-grupo {
   display: flex;
   gap: 14px;
-  padding-inline: 16px;
 }
-
-.carrusel.en-movimiento .carrusel-pista {
-  animation: correr 42s linear infinite;
-}
-
-.carrusel.pausado .carrusel-pista,
-.carrusel.en-movimiento:hover .carrusel-pista {
-  animation-play-state: paused;
-}
-
-.carrusel.sin-movimiento .carrusel-marco {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-}
-
-.carrusel.sin-movimiento .lamina { scroll-snap-align: start; }
-
-.carrusel.sin-movimiento .carrusel-grupo { padding-inline: 16px; }
 
 @keyframes correr {
   from { transform: translateX(0); }
@@ -283,7 +273,8 @@ p { margin: 0 0 16px; }
 }
 
 .lamina {
-  flex: 0 0 min(74vw, 280px);
+  flex: 0 0 auto;
+  width: 260px;
   display: grid;
   grid-template-rows: 148px auto;
   padding: 0;
@@ -690,13 +681,20 @@ input, select {
 
 @media (max-width: 759px) {
   .carrusel-controles .nota { display: none; }
-  .lamina { flex-basis: min(78vw, 260px); }
+  .inicio { padding-top: 16px; }
+  .inicio .bajada { margin-bottom: 0; }
+  .acciones { margin-top: 14px; }
+  .lamina { grid-template-rows: 120px auto; }
+  .lamina img { height: 120px; }
+  .lamina-datos { padding: 10px 12px 12px; }
+  .lamina-datos strong { font-size: 1.55rem; }
 }
 
 @media (min-width: 760px) {
   .modelos { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .lamina { flex-basis: 300px; grid-template-rows: 168px auto; }
-  .lamina img { height: 168px; }
+  .carrusel-marco { padding-inline: 32px; }
+  .lamina { grid-template-rows: 148px auto; }
+  .lamina img { height: 148px; }
 }
 
 @media (min-width: 980px) {
@@ -754,10 +752,10 @@ input, select {
 
   .carrusel { margin-top: 16px; }
 
+  .carrusel-marco { padding-inline: 32px; }
+
   .lamina { grid-template-rows: 132px auto; }
   .lamina img { height: 132px; }
-
-  .lamina { flex-basis: 280px; }
 
   .proceso-rulo {
     position: absolute;
@@ -791,9 +789,10 @@ input, select {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  .carrusel.en-movimiento .carrusel-pista,
+  .carrusel-pista,
   .cinta-pista {
     animation: none;
+    transition: none;
   }
 
   .cinta { overflow-x: auto; }

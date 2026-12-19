@@ -299,54 +299,124 @@ function armarFicha() {
 function armarCarrusel() {
   const carrusel = document.querySelector("[data-carrusel]");
   const pista = document.querySelector("[data-pista]");
-  if (!carrusel || !pista) return;
+  const marco = carrusel?.querySelector(".carrusel-ventana");
+  const grupo = pista?.querySelector("[data-grupo]");
+  if (!carrusel || !pista || !marco || !grupo) return;
 
-  const grupo = pista.querySelector("[data-grupo]");
-  if (!prefiereMenosMovimiento() && grupo) {
-    const copia = grupo.cloneNode(true);
-    copia.setAttribute("aria-hidden", "true");
-    copia.removeAttribute("data-grupo");
-    copia.querySelectorAll("button").forEach((boton) => {
-      boton.tabIndex = -1;
-    });
-    pista.appendChild(copia);
-    carrusel.classList.add("en-movimiento");
-  } else {
-    carrusel.classList.add("sin-movimiento");
+  const copia = grupo.cloneNode(true);
+  copia.setAttribute("aria-hidden", "true");
+  copia.removeAttribute("data-grupo");
+  copia.querySelectorAll("button").forEach((boton) => {
+    boton.tabIndex = -1;
+  });
+  pista.appendChild(copia);
+
+  const total = grupo.querySelectorAll(".lamina").length;
+  let indice = 0;
+  let paso = 0;
+  let timer = 0;
+  let pausado = false;
+
+  function visibles() {
+    if (window.innerWidth < 760) return 1;
+    if (window.innerWidth < 1100) return 2;
+    return 4;
   }
 
-  const marco = carrusel.querySelector(".carrusel-marco");
-  const paso = () => Math.min(marco.clientWidth * 0.8, 320);
+  function medir() {
+    const gap = 14;
+    const cantidad = visibles();
+    const ancho = (marco.clientWidth - gap * (cantidad - 1)) / cantidad;
+    pista.querySelectorAll(".lamina").forEach((lamina) => {
+      lamina.style.width = `${ancho}px`;
+    });
+    paso = ancho + gap;
+    colocar(false);
+  }
+
+  function colocar(animar) {
+    carrusel.classList.toggle("sin-transicion", !animar || prefiereMenosMovimiento());
+    pista.style.transform = `translateX(${-indice * paso}px)`;
+  }
+
+  function avanzar(direccion) {
+    if (direccion < 0 && indice === 0) {
+      indice = total;
+      colocar(false);
+      window.requestAnimationFrame(() => {
+        indice = total - 1;
+        colocar(true);
+      });
+      return;
+    }
+    indice += direccion;
+    colocar(true);
+  }
+
+  pista.addEventListener("transitionend", (evento) => {
+    if (evento.target !== pista) return;
+    if (indice >= total) {
+      indice -= total;
+      colocar(false);
+    } else if (indice < 0) {
+      indice += total;
+      colocar(false);
+    }
+  });
+
+  function programar() {
+    window.clearInterval(timer);
+    if (prefiereMenosMovimiento()) return;
+    timer = window.setInterval(() => {
+      if (!pausado && !document.body.classList.contains("ficha-abierta")) avanzar(1);
+    }, 3800);
+  }
 
   carrusel.querySelector("[data-carrusel-prev]")?.addEventListener("click", () => {
-    carrusel.classList.add("pausado");
-    if (prefiereMenosMovimiento() || carrusel.classList.contains("sin-movimiento")) {
-      marco.scrollBy({ left: -paso(), behavior: "smooth" });
-    } else {
-      desplazarPista(pista, paso());
-    }
+    pausado = true;
+    avanzar(-1);
   });
   carrusel.querySelector("[data-carrusel-next]")?.addEventListener("click", () => {
-    carrusel.classList.add("pausado");
-    if (prefiereMenosMovimiento() || carrusel.classList.contains("sin-movimiento")) {
-      marco.scrollBy({ left: paso(), behavior: "smooth" });
-    } else {
-      desplazarPista(pista, -paso());
-    }
+    pausado = true;
+    avanzar(1);
   });
 
-  carrusel.addEventListener("mouseenter", () => carrusel.classList.add("pausado"));
-  carrusel.addEventListener("mouseleave", () => carrusel.classList.remove("pausado"));
-  carrusel.addEventListener("focusin", () => carrusel.classList.add("pausado"));
-  carrusel.addEventListener("focusout", () => carrusel.classList.remove("pausado"));
-}
+  carrusel.addEventListener("mouseenter", () => {
+    pausado = true;
+  });
+  carrusel.addEventListener("mouseleave", () => {
+    pausado = false;
+  });
+  carrusel.addEventListener("focusin", () => {
+    pausado = true;
+  });
+  carrusel.addEventListener("focusout", (evento) => {
+    if (!carrusel.contains(evento.relatedTarget)) pausado = false;
+  });
 
-function desplazarPista(pista, delta) {
-  const estilo = getComputedStyle(pista);
-  const matriz = new DOMMatrixReadOnly(estilo.transform === "none" ? "" : estilo.transform);
-  const actual = matriz.m41;
-  pista.style.animation = "none";
-  pista.style.transform = `translateX(${actual + delta}px)`;
+  let inicioX = 0;
+  let huboArrastre = false;
+  marco.addEventListener("pointerdown", (evento) => {
+    inicioX = evento.clientX;
+    huboArrastre = false;
+  });
+  marco.addEventListener("pointerup", (evento) => {
+    const delta = evento.clientX - inicioX;
+    if (Math.abs(delta) < 40) return;
+    huboArrastre = true;
+    pausado = true;
+    avanzar(delta < 0 ? 1 : -1);
+  });
+  carrusel.addEventListener("click", (evento) => {
+    if (!huboArrastre) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+    huboArrastre = false;
+  }, true);
+
+  window.addEventListener("resize", medir);
+  medir();
+  programar();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
